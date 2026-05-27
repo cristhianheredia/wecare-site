@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeCare — Wireframe v1</title>
+  <style>
+    /* ─────────────────────────────────────────
+       RESET + BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-300: #d0d0d0;
+      --gray-400: #a0a0a0;
+      --gray-600: #666;
+      --gray-800: #222;
+      --gray-900: #111;
+      --accent:   #2b5ce6;
+      --accent-light: #e8eeff;
+      --danger:   #d04a00;
+      --white:    #fff;
+      --radius:   8px;
+      --max-w:    1100px;
+      --max-text: 720px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--gray-800);
+      background: var(--white);
+    }
+
+    /* ─────────────────────────────────────────
+       WIREFRAME LABEL SYSTEM
+    ───────────────────────────────────────── */
+    .wf-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 16px;
+    }
+
+    .wf-placeholder {
+      background: var(--gray-200);
+      border: 2px dashed var(--gray-300);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* ─────────────────────────────────────────
+       LAYOUT HELPERS
+    ───────────────────────────────────────── */
+    .container   { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .text-center { text-align: center; }
+    .text-narrow { max-width: var(--max-text); margin-left: auto; margin-right: auto; }
+
+    section { padding: 80px 0; }
+
+    h1 { font-size: clamp(28px, 5vw, 52px); line-height: 1.15; font-weight: 800; }
+    h2 { font-size: clamp(22px, 3.5vw, 38px); line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+    h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    p  { color: var(--gray-600); margin-bottom: 12px; }
+
+    /* ─────────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      border: none;
+    }
+    .btn-primary  { background: var(--accent); color: var(--white); }
+    .btn-outline  { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+    .microcopy    { font-size: 13px; color: var(--gray-400); margin-top: 10px; }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 16px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gray-900);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-600);
+      font-size: 14px;
+    }
+    .nav-cta {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+
+    /* ─────────────────────────────────────────
+       1. HERO
+    ───────────────────────────────────────── */
+    #hero {
+      background: var(--gray-100);
+      padding: 96px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero-h1 { margin-bottom: 20px; }
+    .hero-sub { font-size: 18px; color: var(--gray-600); margin-bottom: 32px; max-width: 480px; }
+    .hero-trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-trust span {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+    .hero-trust span::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    /* ─────────────────────────────────────────
+       2. BARRA DE CONFIANZA
+    ───────────────────────────────────────── */
+    #trust-bar {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .trust-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-bar-label {
+      font-size: 13px;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .logo-pill {
+      background: var(--gray-200);
+      border-radius: 6px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-400);
+    }
+
+    /* ─────────────────────────────────────────
+       2b. PARA QUIÉN
+    ───────────────────────────────────────── */
+    #para-quien {
+      background: #eef2ff;
+      padding: 80px 0;
+    }
+    .para-quien-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 40px 0 32px;
+    }
+    .para-quien-col h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--gray-800);
+    }
+    .para-quien-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .para-quien-list li {
+      font-size: 15px;
+      color: var(--gray-600);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+    .para-quien-list li .check {
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .para-quien-list li .cross {
+      color: var(--gray-400);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .para-quien-list.no li { color: var(--gray-400); }
+    .para-quien-bridge {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       3. EL PROBLEMA
+    ───────────────────────────────────────── */
+    #problema { background: var(--white); }
+    .pain-bullets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .pain-card {
+      border: 1px solid var(--gray-200);
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: #fff8f5;
+    }
+    .pain-card .icon { font-size: 20px; margin-bottom: 10px; }
+    .pain-card h3 { font-size: 15px; color: var(--gray-800); }
+    .pain-card p  { font-size: 14px; }
+    .agitation-block {
+      background: var(--gray-900);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .agitation-block p { color: #bbb; font-size: 17px; margin-bottom: 16px; }
+    .bridge {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      margin-top: 8px;
+    }
+
+    /* ─────────────────────────────────────────
+       4. BENEFICIOS
+    ───────────────────────────────────────── */
+    #beneficios { background: var(--gray-100); }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+    .benefit-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .benefit-card .icon { font-size: 28px; margin-bottom: 12px; }
+    .benefit-card h3 { font-size: 16px; }
+    .benefit-card p  { font-size: 14px; margin: 0; }
+    .promise-block {
+      background: var(--accent);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .promise-block p {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      font-style: italic;
+      margin: 0;
+    }
+
+    /* ─────────────────────────────────────────
+       5. CÓMO FUNCIONA
+    ───────────────────────────────────────── */
+    #como-funciona { background: var(--white); }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+      margin: 48px 0 32px;
+    }
+    .steps-row::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      left: calc(50% / 3);
+      right: calc(50% / 3);
+      height: 2px;
+      background: var(--gray-300);
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .step h3 { font-size: 18px; margin-bottom: 8px; }
+    .step p  { font-size: 14px; }
+    .steps-meta {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gray-400);
+      margin-bottom: 32px;
+    }
+
+    /* ─────────────────────────────────────────
+       6. PLANES
+    ───────────────────────────────────────── */
+    #planes { background: var(--gray-100); }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 48px 0 32px;
+      align-items: start;
+    }
+    .plan-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+    }
+    .plan-card.featured {
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .plan-name  { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gray-400); margin-bottom: 8px; }
+    .plan-price { font-size: 40px; font-weight: 800; color: var(--gray-900); line-height: 1; }
+    .plan-price span { font-size: 16px; font-weight: 400; color: var(--gray-400); }
+    .plan-setup { font-size: 13px; color: var(--gray-400); margin: 8px 0 20px; }
+    .plan-features { list-style: none; margin-bottom: 28px; }
+    .plan-features li { font-size: 14px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: flex-start; gap: 8px; }
+    .plan-features li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .plan-features li.disabled { color: var(--gray-300); }
+    .plan-features li.disabled::before { content: "–"; color: var(--gray-300); }
+    .plan-cta { display: block; text-align: center; }
+    .annual-block {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 24px 32px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .annual-block h3 { font-size: 16px; margin-bottom: 8px; }
+    .annual-block p  { font-size: 14px; margin: 0; }
+    .plan-legal {
+      font-size: 12px;
+      color: var(--gray-400);
+      list-style: none;
+      line-height: 2;
+    }
+    .plan-legal li::before { content: "· "; }
+
+    /* ─────────────────────────────────────────
+       7. PRUEBA SOCIAL
+    ───────────────────────────────────────── */
+    #prueba-social {
+      background: var(--gray-900);
+      color: var(--white);
+    }
+    #prueba-social h2  { color: var(--white); }
+    .authority-logos {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin: 40px 0;
+    }
+    .auth-chip {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+    }
+    .commitments {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .commitment-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      color: rgba(255,255,255,.8);
+    }
+    .commitment-item::before { content: "✓"; color: #5dde8d; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .testimonials-placeholder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.15);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(255,255,255,.4);
+    }
+    .testimonial-card p {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      font-style: italic;
+    }
+    .testimonial-card strong {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,.4);
+      margin-top: 12px;
+    }
+
+    /* ─────────────────────────────────────────
+       8. FAQ
+    ───────────────────────────────────────── */
+    #faq { background: var(--white); }
+    .faq-list {
+      max-width: var(--max-text);
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 20px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gray-800);
+      background: var(--white);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .faq-question::after { content: "+"; font-size: 20px; color: var(--accent); flex-shrink: 0; }
+    .faq-answer {
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.7;
+    }
+    .faq-whatsapp {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 14px;
+      color: var(--gray-400);
+    }
+    .faq-whatsapp a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* ─────────────────────────────────────────
+       9. CIERRE CTA
+    ───────────────────────────────────────── */
+    #cierre {
+      background: var(--accent);
+      color: var(--white);
+      text-align: center;
+    }
+    #cierre h2 { color: var(--white); font-size: clamp(24px, 4vw, 42px); margin-bottom: 16px; }
+    #cierre .sub { font-size: 18px; color: rgba(255,255,255,.8); max-width: 560px; margin: 0 auto 24px; }
+    #cierre .promise {
+      font-size: 17px;
+      font-style: italic;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 36px;
+    }
+    #cierre .btn-primary {
+      background: var(--white);
+      color: var(--accent);
+      font-size: 18px;
+      padding: 18px 40px;
+    }
+    #cierre .microcopy { color: rgba(255,255,255,.6); margin-top: 14px; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--gray-900);
+      color: rgba(255,255,255,.5);
+      padding: 56px 0 32px;
+      font-size: 14px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+    .footer-brand p { font-size: 13px; line-height: 1.7; }
+    .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .06em; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: rgba(255,255,255,.5); text-decoration: none; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { color: rgba(255,255,255,.4); text-decoration: none; }
+
+    /* ─────────────────────────────────────────
+       WHATSAPP FLOTANTE
+    ───────────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25d366;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 20px 12px 16px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      z-index: 999;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid, .pain-bullets, .benefits-grid,
+      .steps-row, .plans-grid, .testimonials-placeholder,
+      .footer-grid { grid-template-columns: 1fr; }
+      .commitments { grid-template-columns: 1fr; }
+      .steps-row::before { display: none; }
+      .nav-links { display: none; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">WeCare</span>
+      <ul class="nav-links">
+        <li><a href="#planes">Planes</a></li>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#" class="btn btn-primary nav-cta">Obtener mi diagnóstico gratuito</a>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════
+       1. HERO — C + A
+  ════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Columna izquierda: copy -->
+        <div>
+          <span class="wf-label">C — Cliente</span>
+          <p class="hero-eyebrow">Mantenimiento WordPress para negocios en Ecuador</p>
+          <h1 class="hero-h1">
+            Tu sitio web protegido, actualizado y vigilado.
+          </h1>
+          <p class="hero-sub">
+            Hackeado, caído o desactualizado: los tres problemas que más le cuestan
+            a un negocio online. WeCare los previene por ti, cada día.
+          </p>
+          <a href="#" class="btn btn-primary">Obtener mi diagnóstico gratuito</a>
+          <p class="microcopy">Sin compromiso · Resultado en minutos · 100% gratuito</p>
+          <div class="hero-trust">
+            <span>Monitoreo 24/7 garantizado</span>
+            <span>Backups diarios en AWS</span>
+            <span>Reporte mensual incluido</span>
+          </div>
+        </div>
+
+        <!-- Columna derecha: visual placeholder -->
+        <div class="wf-placeholder" style="min-height:340px; flex-direction:column; gap:12px;">
+          <span>📋</span>
+          <span>Imagen / screenshot del reporte mensual<br>o ilustración del dashboard de monitoreo</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       2. BARRA DE CONFIANZA — O
+  ════════════════════════════════════════ -->
+  <div id="trust-bar">
+    <div class="trust-bar-inner">
+      <span class="trust-bar-label">Tecnología en la que confías</span>
+      <span class="logo-pill">WordPress</span>
+      <span class="logo-pill">AWS</span>
+      <span class="logo-pill">Cloudflare</span>
+      <span class="logo-pill">Brevo</span>
+      <span class="logo-pill">Google Analytics</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       2b. ¿PARA QUIÉN ES WECARE? — C
+  ════════════════════════════════════════ -->
+  <section id="para-quien">
+    <div class="container">
+      <span class="wf-label">C — Cliente (calificación)</span>
+      <div class="text-narrow text-center">
+        <h2>WeCare es para ti si tu web importa de verdad</h2>
+        <p>No todos los negocios necesitan lo mismo.<br>
+        Esto es para los que no pueden permitirse que su sitio falle.</p>
+      </div>
+
+      <div class="para-quien-grid">
+
+        <!-- Columna positiva -->
+        <div class="para-quien-col">
+          <h3>Es para ti si...</h3>
+          <ul class="para-quien-list">
+            <li><span class="check">✓</span> Tienes un negocio activo y tu sitio WordPress genera leads, ventas o credibilidad</li>
+            <li><span class="check">✓</span> No tienes equipo técnico interno que se encargue del mantenimiento</li>
+            <li><span class="check">✓</span> Ya tuviste (o te da miedo tener) un hackeo, caída o lentitud grave</li>
+            <li><span class="check">✓</span> Quieres saber que alguien está mirando tu sitio, incluso cuando tú no puedes</li>
+            <li><span class="check">✓</span> Prefieres un precio fijo mensual a una factura de emergencia inesperada</li>
+          </ul>
+        </div>
+
+        <!-- Columna negativa -->
+        <div class="para-quien-col">
+          <h3>Probablemente no es para ti si...</h3>
+          <ul class="para-quien-list no">
+            <li><span class="cross">✗</span> Tu sitio es un proyecto personal sin impacto en tu negocio</li>
+            <li><span class="cross">✗</span> Tienes un equipo técnico interno que ya hace este trabajo</li>
+            <li><span class="cross">✗</span> Tu negocio no depende de que el sitio esté en línea</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="para-quien-bridge">Si tu sitio es un activo que no puede fallar, estás en el lugar correcto.</p>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       3. EL PROBLEMA — L
+  ════════════════════════════════════════ -->
+  <section id="problema">
+    <div class="container">
+      <span class="wf-label">L — Lucha</span>
+      <div class="text-narrow text-center">
+        <h2>Tu sitio parece estar bien.<br>Hasta que deja de estarlo.</h2>
+        <p>La mayoría de dueños de negocios descubren que su sitio WordPress
+        tenía un problema cuando ya es demasiado tarde: el sitio caído,
+        el hackeo consumado, o el cliente que no pudo completar su compra.</p>
+      </div>
+
+      <div class="pain-bullets">
+        <div class="pain-card">
+          <div class="icon">⚠️</div>
+          <h3>Tu WordPress tiene meses sin actualizarse</h3>
+          <p>Cada día sin actualizar es una puerta abierta para los hackers.</p>
+        </div>
+        <div class="pain-card">
+          <div class="icon">⚠️</div>
+          <h3>No tienes tiempo ni equipo técnico</h3>
+          <p>Y delegárselo a alguien de confianza no es fácil de encontrar.</p>
+        </div>
+        <div class="pain-card">
+          <div class="icon">⚠️</div>
+          <h3>Si se cae a las 2 AM, nadie te avisa</h3>
+          <p>Te enteras cuando un cliente te escribe molesto al día siguiente.</p>
+        </div>
+      </div>
+
+      <div class="agitation-block">
+        <p>Y cuando el problema explota, el costo es mucho mayor: reparación de emergencia,
+        datos perdidos sin backup, días fuera de línea, clientes que no vuelven.</p>
+        <p>El mantenimiento preventivo no es un gasto. Es lo que te evita esos costos.</p>
+        <p class="bridge">Para eso existe WeCare.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       4. BENEFICIOS — A
+  ════════════════════════════════════════ -->
+  <section id="beneficios">
+    <div class="container">
+      <span class="wf-label">A — Apuesta</span>
+      <div class="text-narrow text-center">
+        <h2>Mantenimiento WordPress que trabaja<br>mientras tú trabajas en tu negocio</h2>
+        <p>Nos encargamos de todo lo técnico. Tú solo recibes el reporte.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="icon">🔍</div>
+          <h3>Monitoreo cada 5 minutos, 24/7</h3>
+          <p>Si algo falla en tu sitio, lo sabemos antes que tú. Tiempo de respuesta garantizado, siempre.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">☁️</div>
+          <h3>Backups diarios en la nube</h3>
+          <p>Tu sitio guardado en AWS cada día. Si algo sale mal, lo restauramos sin perder nada.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">🔒</div>
+          <h3>Seguridad antes de que sea un problema</h3>
+          <p>Actualizamos plugins, temas y WordPress antes de que una vulnerabilidad sea un riesgo real.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">📋</div>
+          <h3>Reporte mensual el día 5</h3>
+          <p>Un informe claro de todo lo que hicimos en tu sitio. Sin tecnicismos. Sin sorpresas.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">⚡</div>
+          <h3>Velocidad optimizada</h3>
+          <p>Un sitio rápido vende más y posiciona mejor en Google. Lo mantenemos así sin que tengas que pedirlo.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="icon">💰</div>
+          <h3>Precio fijo, sin cobros de emergencia</h3>
+          <p>Sabes exactamente cuánto pagas cada mes. Sin facturas inesperadas cuando algo falla.</p>
+        </div>
+      </div>
+
+      <div class="promise-block">
+        <p>"Si tu sitio se cae, te avisamos antes de que tú lo notes."</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       5. CÓMO FUNCIONA — R
+  ════════════════════════════════════════ -->
+  <section id="como-funciona">
+    <div class="container">
+      <span class="wf-label">R — Ruta</span>
+      <div class="text-narrow text-center">
+        <h2>Empezar es simple. En 3 pasos.</h2>
+        <p>Sin contratos complicados, sin reuniones técnicas interminables.</p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Diagnostica</h3>
+          <p>Solicita el análisis gratuito de tu sitio. En minutos sabes cómo está tu web: seguridad, velocidad y nivel de riesgo.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Elige tu plan</h3>
+          <p>Con base en el diagnóstico te recomendamos el plan que mejor se ajusta. Sin presiones. Decides tú.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Descansa</h3>
+          <p>Nos encargamos de todo. Tú recibes tu reporte de bienvenida y luego el reporte mensual cada día 5.</p>
+        </div>
+      </div>
+
+      <p class="steps-meta">Setup completo en 1–3 días hábiles · Email de bienvenida en máx. 2 horas tras el pago</p>
+
+      <div class="text-center">
+        <a href="#" class="btn btn-primary">Obtener mi diagnóstico gratuito</a>
+        <p class="microcopy">Sin compromiso · Resultado en minutos</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       6. PLANES Y PRECIOS — A
+  ════════════════════════════════════════ -->
+  <section id="planes">
+    <div class="container">
+      <span class="wf-label">A — Apuesta</span>
+      <div class="text-narrow text-center">
+        <h2>Un plan para cada negocio</h2>
+        <p>Sin permanencia en el plan mensual. Sin letra chica.</p>
+      </div>
+
+      <div class="plans-grid">
+
+        <!-- Plan Básico -->
+        <div class="plan-card">
+          <p class="plan-name">Básico</p>
+          <p class="plan-price">$39<span>/mes</span></p>
+          <ul class="plan-features">
+            <li>Monitoreo 24/7</li>
+            <li>Backups diarios en AWS</li>
+            <li>Actualizaciones de seguridad</li>
+            <li>Reporte mensual el día 5</li>
+            <li>Tiempo de respuesta: 48h</li>
+            <li class="disabled">Optimización de velocidad</li>
+            <li class="disabled">Sin cobros de emergencia</li>
+            <li class="disabled">Recuperación ante hackeo sin costo</li>
+          </ul>
+          <a href="#" class="btn btn-outline plan-cta">Obtener mi diagnóstico gratuito</a>
+        </div>
+
+        <!-- Plan Pro (destacado) -->
+        <div class="plan-card featured">
+          <span class="plan-badge">Más popular</span>
+          <p class="plan-name">Pro</p>
+          <p class="plan-price">$69<span>/mes</span></p>
+          <ul class="plan-features">
+            <li>Monitoreo 24/7</li>
+            <li>Backups diarios en AWS</li>
+            <li>Actualizaciones de seguridad</li>
+            <li>Reporte mensual el día 5</li>
+            <li>Tiempo de respuesta: 24h</li>
+            <li>Optimización de velocidad</li>
+            <li class="disabled">Sin cobros de emergencia</li>
+            <li class="disabled">Recuperación ante hackeo sin costo</li>
+          </ul>
+          <a href="#" class="btn btn-primary plan-cta">Obtener mi diagnóstico gratuito</a>
+        </div>
+
+        <!-- Plan Premium -->
+        <div class="plan-card">
+          <p class="plan-name">Premium</p>
+          <p class="plan-price">$119<span>/mes</span></p>
+          <ul class="plan-features">
+            <li>Monitoreo 24/7</li>
+            <li>Backups diarios en AWS</li>
+            <li>Actualizaciones de seguridad</li>
+            <li>Reporte mensual el día 5</li>
+            <li>Tiempo de respuesta: 12h</li>
+            <li>Optimización de velocidad</li>
+            <li>Sin cobros de emergencia</li>
+            <li>Recuperación ante hackeo sin costo</li>
+          </ul>
+          <a href="#" class="btn btn-outline plan-cta">Comenzar con Premium</a>
+        </div>
+
+      </div>
+
+      <!-- Plan anual -->
+      <div class="annual-block">
+        <h3>¿Prefieres pagar anual?</h3>
+        <p>Básico $390 · Pro $690 · Premium $1,190 — Equivale a pagar 10 meses y recibir 12.</p>
+      </div>
+
+      <!-- Condiciones -->
+      <ul class="plan-legal">
+        <li>1 sitio por plan — sitios adicionales requieren un plan separado</li>
+        <li>No incluye edición de contenido</li>
+        <li>El servicio inicia cuando recibimos los accesos, no cuando se realiza el pago</li>
+        <li>Plan anual: reembolso proporcional si cancelas</li>
+        <li>El setup fee se define tras el diagnóstico, según la configuración actual del sitio</li>
+      </ul>
+
+      <div class="text-center" style="margin-top:40px;">
+        <a href="#" class="btn btn-primary">Obtener mi diagnóstico gratuito</a>
+        <p class="microcopy">Elegiremos el plan correcto juntos, con base en tu diagnóstico.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       7. PRUEBA SOCIAL — O
+  ════════════════════════════════════════ -->
+  <section id="prueba-social">
+    <div class="container">
+      <span class="wf-label" style="background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.3); color:#fff;">O — Objeciones</span>
+      <div class="text-narrow text-center">
+        <h2>Lo que protege WeCare funciona de verdad</h2>
+      </div>
+
+      <!-- Stack tecnológico como autoridad -->
+      <div class="authority-logos">
+        <span class="auth-chip">AWS</span>
+        <span class="auth-chip">Cloudflare</span>
+        <span class="auth-chip">WordPress</span>
+        <span class="auth-chip">Brevo</span>
+      </div>
+
+      <!-- Compromisos -->
+      <div class="commitments">
+        <div class="commitment-item">Si tu sitio se cae, te avisamos antes de que tú lo notes.</div>
+        <div class="commitment-item">Backups diarios: si algo falla, tu sitio vuelve como si nada.</div>
+        <div class="commitment-item">Reporte el día 5 de cada mes, sin excusas.</div>
+        <div class="commitment-item">Precio fijo. Sin sorpresas en tu factura. (Premium)</div>
+      </div>
+
+      <!-- Testimonios placeholder -->
+      <div class="testimonials-placeholder">
+        <div class="testimonial-card">
+          <div class="wf-placeholder testimonial-avatar">Foto</div>
+          <p>"Testimonio real del cliente — pendiente de recopilar."</p>
+          <strong>Nombre · Empresa</strong>
+        </div>
+        <div class="testimonial-card">
+          <div class="wf-placeholder testimonial-avatar">Foto</div>
+          <p>"Testimonio real del cliente — pendiente de recopilar."</p>
+          <strong>Nombre · Empresa</strong>
+        </div>
+        <div class="testimonial-card">
+          <div class="wf-placeholder testimonial-avatar">Foto</div>
+          <p>"Testimonio real del cliente — pendiente de recopilar."</p>
+          <strong>Nombre · Empresa</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       8. FAQ — O
+  ════════════════════════════════════════ -->
+  <section id="faq">
+    <div class="container">
+      <span class="wf-label">O — Objeciones</span>
+      <div class="text-narrow text-center">
+        <h2>Preguntas frecuentes</h2>
+        <p>Las dudas más comunes — respondidas sin rodeos.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">¿Qué incluye exactamente el mantenimiento?</button>
+          <div class="faq-answer">Cubre todo lo técnico que tu sitio necesita: monitoreo 24/7, backups diarios en AWS, actualizaciones de plugins, temas y WordPress, optimización de velocidad y un reporte mensual el día 5. Lo que no incluye: edición o creación de contenido en tu sitio.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Mi hosting ya incluye seguridad, necesito esto?</button>
+          <div class="faq-answer">La mayoría de los hostings ofrecen medidas básicas — como un seguro de auto básico. WeCare es el mantenimiento activo que completa esa protección: actualizaciones preventivas, monitoreo constante y backups independientes en la nube. Son cosas distintas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Puedo hacerlo yo solo?</button>
+          <div class="faq-answer">Sí, puedes. La pregunta real es: ¿tienes tiempo para hacerlo cada semana, de forma consistente, sin saltarte ningún paso? Nuestros clientes nos contratan porque su tiempo vale más aplicado a su negocio que a actualizaciones técnicas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Es caro para lo que hace?</button>
+          <div class="faq-answer">Un hackeo de recuperación básica cuesta entre $300 y $1,500. Una emergencia de sitio caído en fin de semana, más. El plan Básico de WeCare son $39/mes: menos de lo que cuesta un café al día. Y sin sorpresas.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Qué pasa si no me gusta el servicio?</button>
+          <div class="faq-answer">En el plan mensual, no hay permanencia. Cancelas cuando quieras. En el plan anual, hacemos reembolso proporcional si decides salir, descontando el setup inicial.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Cuándo empieza el servicio?</button>
+          <div class="faq-answer">El periodo comienza cuando nos envías los accesos a tu sitio, no cuando realizas el pago. El setup técnico toma entre 1 y 3 días hábiles, y recibes tu email de bienvenida en máximo 2 horas tras confirmar el pago.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">¿Qué es el diagnóstico gratuito?</button>
+          <div class="faq-answer">Es un análisis automático de tu sitio WordPress que revisa el estado de seguridad, velocidad, actualizaciones pendientes y nivel de riesgo. Te lo entregamos gratis, sin compromiso, y con base en él te recomendamos el plan más adecuado para tu negocio.</div>
+        </div>
+      </div>
+
+      <p class="faq-whatsapp">¿Tienes otra pregunta? <a href="#">Escríbenos por WhatsApp →</a></p>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       9. CIERRE CON CTA FINAL — A + O
+  ════════════════════════════════════════ -->
+  <section id="cierre">
+    <div class="container">
+      <span class="wf-label" style="background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.4); color:#fff;">A + O — Cierre</span>
+      <h2>Tu sitio WordPress merece atención todos los días.<br>No solo cuando algo falla.</h2>
+      <p class="sub">WeCare hace exactamente eso: mantenimiento preventivo, constante y sin tecnicismos, para que tu negocio siga en línea mientras tú haces lo que sabes hacer.</p>
+      <p class="promise">"Si tu sitio se cae, te avisamos antes de que tú lo notes."</p>
+      <a href="#" class="btn btn-primary">Obtener mi diagnóstico gratuito</a>
+      <p class="microcopy">Sin compromiso · Resultado en minutos · Cancela cuando quieras</p>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">WeCare</div>
+          <p>Mantenimiento WordPress para negocios en Ecuador.<br>Operación 100% remota.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Servicio</h4>
+          <ul>
+            <li><a href="#">Planes</a></li>
+            <li><a href="#">Cómo funciona</a></li>
+            <li><a href="#">Diagnóstico gratuito</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">WhatsApp: [número]</a></li>
+            <li><a href="#">Email: [correo]</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>WeCare © 2026 · Ecuador</span>
+        <div class="footer-legal">
+          <a href="#">Política de privacidad</a>
+          <a href="#">Términos del servicio</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════
+       BOTÓN FLOTANTE WHATSAPP
+  ════════════════════════════════════════ -->
+  <a href="#" class="wa-float">
+    💬 ¿Tienes dudas? Escríbenos
+  </a>
+
+
+  <!-- FAQ accordion básico -->
+  <script>
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const isOpen = answer.style.display === 'block';
+        document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+        document.querySelectorAll('.faq-question').forEach(b => b.style.setProperty('--open', '0'));
+        if (!isOpen) {
+          answer.style.display = 'block';
+          btn.style.setProperty('--open', '1');
+        }
+      });
+    });
+    // cerrar todas por defecto
+    document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+  </script>
+
+</body>
+</html>

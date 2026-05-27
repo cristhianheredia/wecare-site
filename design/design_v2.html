@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeCare — Diseño v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" />
+
+  <style>
+    /* ─────────────────────────────────────────────────────
+       TOKENS — WeCare Design System v0.3 + v2 overrides
+       Color base: oklch tinted toward primary hue
+    ───────────────────────────────────────────────────── */
+    :root {
+      /* Primary — Verde mint → bosque */
+      --p-100: #9cd5b8;
+      --p-200: #6bc094;
+      --p-300: #44a071;
+      --p-400: #2f6e4e;
+      --p-500: #1a3d2b;
+      --p-10:  rgba(47,110,78,.08);
+      --p-06:  rgba(47,110,78,.06);
+
+      /* Secondary — Ámbar */
+      --s-300: #c47b2b;
+      --s-10:  rgba(196,123,43,.10);
+
+      /* Complementary — Azul acero */
+      --c-400: #3e607e;
+      --c-10:  rgba(62,96,126,.10);
+
+      /* Neutrals — tintados hacia el verde (oklch aprox.) */
+      --n-50:  oklch(99.2% 0.008 150);   /* off-white con verde sutil — base */
+      --n-100: oklch(97.8% 0.012 150);   /* sección alternada suave */
+      --n-200: oklch(94.5% 0.014 150);   /* bordes suaves, fondos de input */
+      --n-300: #d2d2d2;
+      --n-400: #bbbbbb;
+      --n-600: #8e8e8e;
+      --n-700: #777777;
+      --n-800: #606060;
+      --n-900: #4a4a4a;
+      --n-1000: #333333;
+
+      /* Semantic */
+      --bg:        var(--n-50);
+      --bg-alt:    var(--n-100);
+      --text:      var(--n-1000);
+      --text-2:    var(--n-900);
+      --text-3:    var(--n-700);
+      --border:    var(--n-200);
+      --border-md: var(--n-300);
+
+      /* Type */
+      --display: 'Atkinson Hyperlegible Next', sans-serif;
+      --body:    'Rubik', sans-serif;
+
+      /* Spacing */
+      --s4:  4px;  --s8:  8px;  --s12: 12px;
+      --s16: 16px; --s20: 20px; --s24: 24px;
+      --s32: 32px; --s40: 40px; --s48: 48px;
+      --s64: 64px; --s80: 80px; --s96: 96px;
+
+      /* Radius */
+      --r-sm:   6px;
+      --r-md:   14px;
+      --r-lg:   22px;
+      --r-full: 9999px;
+
+      /* Shadow */
+      --sh-sm: 0 1px 3px rgba(26,61,43,.06), 0 1px 2px rgba(26,61,43,.04);
+      --sh-md: 0 4px 16px rgba(26,61,43,.09), 0 2px 4px rgba(26,61,43,.05);
+      --sh-lg: 0 12px 40px rgba(26,61,43,.12), 0 4px 8px rgba(26,61,43,.06);
+
+      --max-w:    1120px;
+      --max-text: 660px;
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── LAYOUT ─── */
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--s24); }
+    .narrow { max-width: var(--max-text); }
+    section { padding: var(--s80) 0; }
+
+    /* ─── TYPE ─── */
+    .d-xl {
+      font-family: var(--display);
+      font-size: clamp(40px, 5.5vw, 62px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--p-500);
+    }
+    .h-xl {
+      font-family: var(--display);
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+    .h-l {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .h-m {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .body-lg { font-size: 18px; line-height: 1.7; color: var(--text-2); }
+    .body-md { font-size: 16px; line-height: 1.65; color: var(--text-2); }
+    .body-sm { font-size: 14px; line-height: 1.6; color: var(--text-3); }
+    .caption  { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s8);
+      font-family: var(--body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--p-400);
+      margin-bottom: var(--s16);
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--p-300);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .eyebrow-inv { color: var(--p-200); }
+    .eyebrow-inv::before { background: var(--p-300); }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s8);
+      font-family: var(--body);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: .01em;
+      border-radius: var(--r-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .16s ease, box-shadow .16s ease, transform .1s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { padding: 18px 34px; font-size: 16px; }
+    .btn-md { padding: 13px 24px; font-size: 14px; }
+    .btn-sm { padding: 10px 18px; font-size: 13px; }
+
+    .btn-green {
+      background: var(--p-400);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(47,110,78,.28);
+    }
+    .btn-green:hover { background: var(--p-500); box-shadow: 0 4px 16px rgba(47,110,78,.35); }
+
+    .btn-white {
+      background: var(--n-50);
+      color: var(--p-500);
+      box-shadow: var(--sh-sm);
+    }
+    .btn-white:hover { background: var(--p-100); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--p-400);
+      border-color: var(--p-400);
+    }
+    .btn-ghost:hover { background: var(--p-10); }
+
+    .mc { font-size: 12px; color: var(--text-3); margin-top: var(--s8); }
+    .mc-inv { font-size: 12px; color: rgba(255,255,255,.45); margin-top: var(--s8); }
+
+    /* ─────────────────────────────────────────────────────
+       NAVBAR — solid, sin glassmorphism
+    ───────────────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--n-50);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--s24);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--p-500);
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+    .nav-mark {
+      width: 28px; height: 28px;
+      background: var(--p-400);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-mark svg { width: 15px; height: 15px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--s32);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color .14s;
+    }
+    .nav-links a:hover { color: var(--p-500); }
+
+    /* ─────────────────────────────────────────────────────
+       1. HERO — fondo comprometido, left-aligned
+    ───────────────────────────────────────────────────── */
+    #hero {
+      background: oklch(96.5% 0.022 152);
+      padding: var(--s96) 0 var(--s80);
+      border-bottom: 1px solid oklch(92% 0.025 152);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: -200px;
+      width: 600px; height: 100%;
+      background: radial-gradient(ellipse at 70% 40%, rgba(107,192,148,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s64);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--p-400);
+      margin-bottom: var(--s20);
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--p-300);
+      border-radius: 2px;
+    }
+
+    .hero-h1 { margin-bottom: var(--s24); }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--p-500);
+      opacity: .75;
+      max-width: 440px;
+      margin-bottom: var(--s32);
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: var(--s20);
+      margin-top: var(--s24);
+      flex-wrap: wrap;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--p-500);
+      opacity: .80;
+    }
+    .trust-pill svg {
+      width: 16px; height: 16px;
+      stroke: var(--p-400);
+      stroke-width: 2;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    /* Hero visual: activity log */
+    .activity-log {
+      background: var(--p-500);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      box-shadow: var(--sh-lg);
+    }
+
+    .log-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--s16) var(--s20);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .log-title {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,.90);
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+
+    .log-live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--p-200);
+      box-shadow: 0 0 0 3px rgba(107,192,148,.25);
+    }
+
+    .log-site {
+      font-size: 12px;
+      color: rgba(255,255,255,.40);
+      font-family: 'Rubik', monospace;
+    }
+
+    .log-body { padding: var(--s4) 0 var(--s8); }
+
+    .log-entry {
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: var(--s8);
+      align-items: start;
+      padding: var(--s12) var(--s20);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: background .12s;
+    }
+    .log-entry:last-child { border-bottom: none; }
+    .log-entry:hover { background: rgba(255,255,255,.03); }
+
+    .log-time {
+      font-size: 11px;
+      color: rgba(255,255,255,.30);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 400;
+      padding-top: 2px;
+      letter-spacing: .02em;
+    }
+
+    .log-content {}
+    .log-action {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 2px;
+    }
+    .log-detail {
+      font-size: 11px;
+      color: rgba(255,255,255,.35);
+      font-weight: 400;
+    }
+
+    .log-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+    }
+    .log-status.ok   { background: rgba(107,192,148,.18); color: var(--p-200); }
+    .log-status.now  { background: rgba(47,110,78,.35); color: var(--p-100); }
+
+    .log-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--s12) var(--s20);
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+    }
+    .log-uptime {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+    }
+    .log-uptime strong {
+      color: var(--p-200);
+      font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       2. TRUST BAR
+    ───────────────────────────────────────────────────── */
+    .trust-bar {
+      padding: var(--s20) 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s32);
+      flex-wrap: wrap;
+    }
+    .trust-text {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: var(--n-400);
+    }
+    .trust-sep { width: 1px; height: 14px; background: var(--border-md); }
+    .tech-name {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--n-400);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       2b. PARA QUIÉN — sin tarjetas, listas directas
+    ───────────────────────────────────────────────────── */
+    #para-quien {
+      background: var(--p-10);
+      border-top: 1px solid rgba(47,110,78,.10);
+      border-bottom: 1px solid rgba(47,110,78,.10);
+    }
+
+    .pq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s48);
+      margin-top: var(--s48);
+    }
+
+    .pq-col-title {
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: var(--s20);
+      padding-bottom: var(--s12);
+      border-bottom: 2px solid var(--border-md);
+    }
+
+    .pq-list { list-style: none; display: flex; flex-direction: column; gap: var(--s12); }
+
+    .pq-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s12);
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .pq-icon {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pq-icon.yes { background: rgba(47,110,78,.12); }
+    .pq-icon.no  { background: transparent; }
+    .pq-icon svg { width: 11px; height: 11px; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pq-icon.yes svg { stroke: var(--p-400); }
+    .pq-icon.no  svg { stroke: var(--n-400); }
+
+    .pq-item.dim { color: var(--text-3); }
+
+    .pq-bridge {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--p-400);
+      text-align: center;
+      margin-top: var(--s40);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       3. EL PROBLEMA — left-aligned, sin centrado
+    ───────────────────────────────────────────────────── */
+    #problema { background: var(--bg); }
+
+    .problema-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s64);
+      align-items: start;
+      margin-top: var(--s40);
+    }
+
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: var(--s24); }
+
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s16);
+      padding-bottom: var(--s24);
+      border-bottom: 1px solid var(--border);
+    }
+    .pain-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .pain-num {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--s-300);
+      letter-spacing: .05em;
+      padding-top: 4px;
+      flex-shrink: 0;
+      width: 24px;
+    }
+
+    .pain-item h3 {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: var(--s4);
+      line-height: 1.3;
+    }
+    .pain-item p { font-size: 14px; color: var(--text-3); line-height: 1.6; }
+
+    .agitation {
+      background: var(--p-500);
+      border-radius: var(--r-lg);
+      padding: var(--s48);
+      position: sticky;
+      top: 80px;
+    }
+
+    .agitation p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.65);
+      margin-bottom: var(--s16);
+    }
+
+    .agitation-stat {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--r-md);
+      padding: var(--s16) var(--s20);
+      margin: var(--s24) 0;
+    }
+
+    .agitation-stat .num {
+      font-family: var(--display);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--p-100);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .agitation-stat .label {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      font-weight: 500;
+    }
+    .agitation-stat .sub {
+      font-size: 11px;
+      color: rgba(255,255,255,.30);
+      margin-top: 4px;
+    }
+
+    .agitation-bridge {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--p-100);
+      margin-top: var(--s8);
+      line-height: 1.3;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       4. BENEFICIOS — numerados, sin tarjetas idénticas
+    ───────────────────────────────────────────────────── */
+    #beneficios { background: var(--bg-alt); }
+
+    .benefits-layout {
+      margin-top: var(--s48);
+    }
+
+    .benefit-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 1fr;
+      gap: var(--s24);
+      align-items: start;
+      padding: var(--s28) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .benefit-row:first-child { border-top: 1px solid var(--border); }
+
+    .benefit-num {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--n-300);
+      letter-spacing: .05em;
+      padding-top: 4px;
+    }
+
+    .benefit-left h3 {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: var(--s8);
+      line-height: 1.25;
+    }
+
+    .benefit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--p-400);
+      background: var(--p-10);
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+    }
+
+    .benefit-right {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+      padding-top: 4px;
+    }
+
+    .promise-strip {
+      margin-top: var(--s48);
+      background: var(--p-400);
+      border-radius: var(--r-lg);
+      padding: var(--s32) var(--s48);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s32);
+      flex-wrap: wrap;
+    }
+
+    .promise-strip blockquote {
+      font-family: var(--display);
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 600;
+      color: #fff;
+      font-style: italic;
+      line-height: 1.4;
+      max-width: 560px;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       5. CÓMO FUNCIONA — dark green, alternado
+    ───────────────────────────────────────────────────── */
+    #como-funciona {
+      background: var(--p-500);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #como-funciona::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(107,192,148,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s20);
+      margin-top: var(--s48);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-card {
+      padding: var(--s32) var(--s28);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--r-lg);
+    }
+
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--p-400);
+      color: #fff;
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--s20);
+    }
+
+    .step-card h3 {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: var(--s8);
+    }
+    .step-card p { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.65; }
+
+    .steps-meta {
+      margin-top: var(--s32);
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.30);
+      position: relative;
+      z-index: 1;
+    }
+
+    .steps-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: var(--s40);
+      gap: var(--s8);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       6. PLANES — left-aligned header
+    ───────────────────────────────────────────────────── */
+    #planes { background: var(--bg); }
+
+    .plans-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--s32);
+      margin-bottom: var(--s48);
+      flex-wrap: wrap;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s16);
+      align-items: start;
+    }
+
+    .plan-card {
+      background: var(--bg);
+      border: 1px solid var(--border-md);
+      border-radius: var(--r-lg);
+      padding: var(--s32);
+      position: relative;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--p-400);
+      background: oklch(97.5% 0.018 150);
+      box-shadow: 0 0 0 5px rgba(47,110,78,.07), var(--sh-md);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--p-400);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: var(--r-full);
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: var(--s12);
+    }
+
+    .plan-price {
+      font-family: var(--display);
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--p-500);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--s4);
+    }
+    .plan-price sup { font-size: 24px; vertical-align: super; margin-right: 2px; }
+    .plan-price .per { font-size: 16px; font-weight: 400; color: var(--text-3); }
+
+    .plan-response {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-full);
+      margin: var(--s12) 0 var(--s20);
+    }
+    .r48 { background: var(--bg-alt); color: var(--text-3); }
+    .r24 { background: var(--c-10); color: var(--c-400); }
+    .r12 { background: var(--p-10); color: var(--p-400); }
+
+    .plan-div { height: 1px; background: var(--border); margin-bottom: var(--s20); }
+
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: var(--s10); margin-bottom: var(--s28); }
+
+    .pf-item {
+      display: flex;
+      align-items: center;
+      gap: var(--s10);
+      font-size: 14px;
+      color: var(--text-2);
+    }
+
+    .pf-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--p-10);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .pf-check svg { width: 10px; height: 10px; stroke: var(--p-400); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    .pf-dash { color: var(--n-300); font-size: 14px; flex-shrink: 0; width: 18px; text-align: center; }
+    .pf-item.off { color: var(--n-400); }
+
+    .plan-cta { display: block; text-align: center; }
+
+    .annual-note {
+      margin-top: var(--s32);
+      padding: var(--s20) var(--s24);
+      background: var(--bg-alt);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s24);
+      flex-wrap: wrap;
+    }
+
+    .annual-note p { font-size: 14px; color: var(--text-2); }
+    .annual-note strong { color: var(--text); font-weight: 600; }
+
+    .plan-legal {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--s8);
+      margin-top: var(--s20);
+    }
+    .plan-legal li {
+      font-size: 12px;
+      color: var(--text-3);
+      display: flex;
+      gap: var(--s8);
+    }
+    .plan-legal li::before { content: '·'; color: var(--n-400); flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────────────────
+       7. PRUEBA SOCIAL
+    ───────────────────────────────────────────────────── */
+    #prueba-social { background: var(--n-1000); }
+
+    .social-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--s32);
+      align-items: start;
+      margin-bottom: var(--s48);
+    }
+
+    .auth-chips {
+      display: flex;
+      gap: var(--s8);
+      flex-wrap: wrap;
+      padding-top: var(--s8);
+    }
+
+    .auth-chip {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--r-full);
+      padding: var(--s8) var(--s16);
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,.45);
+    }
+
+    .commits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s12);
+      margin-bottom: var(--s48);
+    }
+
+    .commit {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s12);
+      font-size: 15px;
+      color: rgba(255,255,255,.70);
+      line-height: 1.5;
+    }
+
+    .commit-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(107,192,148,.15);
+      border: 1.5px solid rgba(107,192,148,.30);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .commit-dot svg { width: 10px; height: 10px; stroke: var(--p-200); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s16);
+    }
+
+    .testi-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--r-md);
+      padding: var(--s24);
+    }
+
+    .testi-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.10);
+      margin-bottom: var(--s16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px;
+      color: rgba(255,255,255,.25);
+      font-weight: 600;
+    }
+
+    .testi-quote {
+      font-size: 14px;
+      color: rgba(255,255,255,.55);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: var(--s16);
+    }
+
+    .testi-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.30); }
+
+    /* ─────────────────────────────────────────────────────
+       8. FAQ
+    ───────────────────────────────────────────────────── */
+    #faq { background: var(--bg-alt); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--s64);
+      margin-top: var(--s48);
+    }
+
+    .faq-sidebar { position: sticky; top: 82px; }
+
+    .faq-sidebar p {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: var(--s24);
+    }
+
+    .faq-list {
+      border: 1px solid var(--border-md);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--s20) var(--s24);
+      font-family: var(--body);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s16);
+      transition: background .14s;
+    }
+    .faq-btn:hover { background: var(--bg-alt); }
+
+    .faq-icon {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--p-10);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--p-400);
+      line-height: 1;
+      transition: transform .2s ease;
+    }
+
+    .faq-answer {
+      padding: 0 var(--s24) var(--s20);
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.75;
+      display: none;
+    }
+
+    .faq-wa {
+      margin-top: var(--s24);
+      font-size: 14px;
+      color: var(--text-3);
+    }
+    .faq-wa a { color: var(--p-400); font-weight: 600; text-decoration: none; }
+    .faq-wa a:hover { text-decoration: underline; }
+
+    /* ─────────────────────────────────────────────────────
+       9. CIERRE
+    ───────────────────────────────────────────────────── */
+    #cierre {
+      background: var(--p-400);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cierre::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      border-radius: 50%;
+      background: rgba(26,61,43,.30);
+      pointer-events: none;
+    }
+
+    #cierre .wrap { position: relative; z-index: 1; }
+
+    .cierre-promise {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 17px;
+      font-style: italic;
+      color: rgba(255,255,255,.60);
+      margin-bottom: var(--s32);
+      padding: var(--s12) var(--s24);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: var(--r-full);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────────────── */
+    footer {
+      background: var(--p-500);
+      padding: var(--s64) 0 var(--s32);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: var(--s64);
+      margin-bottom: var(--s64);
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+      margin-bottom: var(--s12);
+    }
+
+    .footer-mark {
+      width: 24px; height: 24px;
+      background: var(--p-400);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-mark svg { width: 13px; height: 13px; }
+
+    .footer-tag { font-size: 13px; color: rgba(255,255,255,.40); line-height: 1.65; max-width: 220px; }
+
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.30);
+      margin-bottom: var(--s16);
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: var(--s10); }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,.50); text-decoration: none; transition: color .14s; }
+    .footer-links a:hover { color: rgba(255,255,255,.85); }
+
+    .footer-div { height: 1px; background: rgba(255,255,255,.07); margin-bottom: var(--s24); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--s16);
+    }
+
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.25); }
+
+    .footer-legal { display: flex; gap: var(--s20); }
+    .footer-legal a { font-size: 12px; color: rgba(255,255,255,.25); text-decoration: none; }
+    .footer-legal a:hover { color: rgba(255,255,255,.50); }
+
+    /* ─────────────────────────────────────────────────────
+       WA FLOAT
+    ───────────────────────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: #25D366;
+      color: #fff;
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 600;
+      padding: var(--s12) var(--s20) var(--s12) var(--s16);
+      border-radius: var(--r-full);
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,.30);
+      z-index: 1000;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(37,211,102,.38); }
+    .wa-float svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────────────────
+       SPACING UTIL (para benefit-row)
+    ───────────────────────────────────────────────────── */
+    .s10 { padding-top: 10px; }
+    .benefit-row { padding-top: 28px; padding-bottom: 28px; }
+
+    /* ─────────────────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .pq-grid,
+      .problema-layout,
+      .steps-grid,
+      .plans-grid,
+      .testi-grid,
+      .faq-layout,
+      .footer-grid    { grid-template-columns: 1fr; }
+
+      .benefit-row    { grid-template-columns: 32px 1fr; }
+      .benefit-right  { grid-column: 2; }
+
+      .social-header  { grid-template-columns: 1fr; }
+      .commits-grid   { grid-template-columns: 1fr; }
+      .plans-header   { flex-direction: column; align-items: flex-start; }
+      .promise-strip  { flex-direction: column; }
+      .annual-note    { flex-direction: column; }
+      .nav-links      { display: none; }
+
+      .agitation      { position: static; margin-top: var(--s32); }
+      .faq-sidebar    { position: static; }
+
+      section         { padding: var(--s64) 0; }
+      .btn-lg         { width: 100%; }
+      .wa-float span  { display: none; }
+      .wa-float       { padding: var(--s16); border-radius: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="WeCare">
+      <div class="nav-mark" aria-hidden="true">
+        <svg viewBox="0 0 15 15" fill="none"><path d="M7.5 1.5C4.46 1.5 2 3.96 2 7s2.46 5.5 5.5 5.5S13 10.04 13 7 10.54 1.5 7.5 1.5zm1.75 6.75-2.25-1.12V4h.75v2.87l2 1-.5.38z" fill="white"/></svg>
+      </div>
+      WeCare
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#" class="btn btn-green btn-md">Obtener mi diagnóstico gratuito</a>
+  </div>
+</nav>
+
+
+<!-- ════════ HERO ════════ -->
+<section id="hero" aria-labelledby="hero-h1">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div>
+        <p class="hero-eyebrow">Mantenimiento WordPress · Ecuador</p>
+        <h1 class="d-xl hero-h1">
+          Tu sitio web protegido, actualizado y vigilado.
+        </h1>
+        <p class="hero-sub">
+          Hackeado, caído o desactualizado: los tres problemas que más le cuestan a un negocio online. WeCare los previene por ti, cada día.
+        </p>
+        <div>
+          <a href="#" class="btn btn-green btn-lg">Obtener mi diagnóstico gratuito</a>
+          <p class="mc" style="margin-top:10px;">Sin compromiso · Resultado en minutos · 100% gratuito</p>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-pill">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6"/><path d="M8 5v4l2.5 1.5" stroke-linecap="round"/></svg>
+            Monitoreo 24/7
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 12s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" transform="scale(0.65) translate(1,1)"/><path d="M2 9C4 8.3 6 9 8 9s4-1 6-.5" stroke-linecap="round"/></svg>
+            Backups en AWS
+          </span>
+          <span class="trust-pill">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2l-5 2.5v4C3 11.5 5.5 14 8 15c2.5-1 5-3.5 5-6.5v-4L8 2z"/><path d="M5.5 8l2 2 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Reporte mensual
+          </span>
+        </div>
+      </div>
+
+      <!-- Activity log — sin hero-metric template -->
+      <div class="activity-log" role="img" aria-label="Feed de actividad de monitoreo WeCare">
+        <div class="log-header">
+          <span class="log-title">
+            <span class="log-live-dot" aria-hidden="true"></span>
+            Monitor activo
+          </span>
+          <span class="log-site">tuempresa.com</span>
+        </div>
+        <div class="log-body">
+          <div class="log-entry">
+            <span class="log-time">03:00</span>
+            <div class="log-content">
+              <div class="log-action">Backup completado</div>
+              <div class="log-detail">847 MB guardados en AWS S3</div>
+            </div>
+            <span class="log-status ok">OK</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">08:45</span>
+            <div class="log-content">
+              <div class="log-action">WordPress actualizado</div>
+              <div class="log-detail">6.6 → 6.7, 0 errores detectados</div>
+            </div>
+            <span class="log-status ok">OK</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">12 plugins</span>
+            <div class="log-content">
+              <div class="log-action">Plugins revisados</div>
+              <div class="log-detail">Todos actualizados, sin vulnerabilidades</div>
+            </div>
+            <span class="log-status ok">OK</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">14:32</span>
+            <div class="log-content">
+              <div class="log-action">Velocidad optimizada</div>
+              <div class="log-detail">1.8s → 1.2s este mes</div>
+            </div>
+            <span class="log-status ok">OK</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">Ahora</span>
+            <div class="log-content">
+              <div class="log-action">Uptime: 100%</div>
+              <div class="log-detail">43.200 minutos monitoreados este mes</div>
+            </div>
+            <span class="log-status now">En vivo</span>
+          </div>
+        </div>
+        <div class="log-footer">
+          <span class="log-uptime">Próximo reporte: <strong>1 de junio</strong></span>
+          <span class="log-uptime">Escaneo en <strong>4 min</strong></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ TRUST BAR ════════ -->
+<div class="trust-bar" aria-label="Tecnología utilizada">
+  <div class="trust-bar-inner">
+    <span class="trust-text">Construido con</span>
+    <span class="trust-sep" aria-hidden="true"></span>
+    <span class="tech-name">WordPress</span>
+    <span class="tech-name">AWS</span>
+    <span class="tech-name">Cloudflare</span>
+    <span class="tech-name">Google Analytics</span>
+  </div>
+</div>
+
+
+<!-- ════════ PARA QUIÉN ════════ -->
+<section id="para-quien" aria-labelledby="pq-heading">
+  <div class="wrap">
+    <p class="eyebrow">Para quién es</p>
+    <h2 class="h-xl" id="pq-heading" style="max-width:520px;">
+      WeCare es para ti si tu web importa de verdad
+    </h2>
+    <p class="body-md" style="margin-top:12px; max-width:480px;">
+      No todos los negocios necesitan lo mismo. Esto es para los que no pueden permitirse que su sitio falle.
+    </p>
+
+    <div class="pq-grid">
+      <div>
+        <p class="pq-col-title">Es para ti si...</p>
+        <ul class="pq-list" role="list">
+          <li class="pq-item">
+            <span class="pq-icon yes" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2 5.5l2.5 2.5L9 3"/></svg></span>
+            Tienes un negocio activo y tu sitio WordPress genera leads, ventas o credibilidad
+          </li>
+          <li class="pq-item">
+            <span class="pq-icon yes" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2 5.5l2.5 2.5L9 3"/></svg></span>
+            No tienes equipo técnico interno que se encargue del mantenimiento
+          </li>
+          <li class="pq-item">
+            <span class="pq-icon yes" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2 5.5l2.5 2.5L9 3"/></svg></span>
+            Ya tuviste (o te da miedo tener) un hackeo, caída o lentitud grave
+          </li>
+          <li class="pq-item">
+            <span class="pq-icon yes" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2 5.5l2.5 2.5L9 3"/></svg></span>
+            Quieres saber que alguien está mirando tu sitio, incluso cuando tú no puedes
+          </li>
+          <li class="pq-item">
+            <span class="pq-icon yes" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2 5.5l2.5 2.5L9 3"/></svg></span>
+            Prefieres un precio fijo mensual a una factura de emergencia inesperada
+          </li>
+        </ul>
+      </div>
+      <div>
+        <p class="pq-col-title">Probablemente no es para ti si...</p>
+        <ul class="pq-list" role="list">
+          <li class="pq-item dim">
+            <span class="pq-icon no" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6"/></svg></span>
+            Tu sitio es un proyecto personal sin impacto en tu negocio
+          </li>
+          <li class="pq-item dim">
+            <span class="pq-icon no" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6"/></svg></span>
+            Tienes un equipo técnico interno que ya hace este trabajo
+          </li>
+          <li class="pq-item dim">
+            <span class="pq-icon no" aria-hidden="true"><svg viewBox="0 0 11 11"><path d="M2.5 2.5l6 6M8.5 2.5l-6 6"/></svg></span>
+            Tu negocio no depende de que el sitio esté en línea
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="pq-bridge">Si tu sitio es un activo que no puede fallar, estás en el lugar correcto.</p>
+  </div>
+</section>
+
+
+<!-- ════════ EL PROBLEMA ════════ -->
+<section id="problema" aria-labelledby="prob-heading">
+  <div class="wrap">
+    <p class="eyebrow">El problema</p>
+    <h2 class="h-xl" id="prob-heading" style="max-width:500px;">
+      Tu sitio parece estar bien. Hasta que deja de estarlo.
+    </h2>
+
+    <div class="problema-layout">
+      <ul class="pain-list" role="list">
+        <li class="pain-item">
+          <span class="pain-num" aria-hidden="true">01</span>
+          <div>
+            <h3>Meses sin actualizarse</h3>
+            <p>Cada día sin actualizar es una puerta abierta para los hackers. Sin que nadie lo note hasta que el daño ya está hecho.</p>
+          </div>
+        </li>
+        <li class="pain-item">
+          <span class="pain-num" aria-hidden="true">02</span>
+          <div>
+            <h3>Sin tiempo ni equipo técnico</h3>
+            <p>Delegarle el mantenimiento a alguien de confianza no es fácil de encontrar ni de validar.</p>
+          </div>
+        </li>
+        <li class="pain-item">
+          <span class="pain-num" aria-hidden="true">03</span>
+          <div>
+            <h3>Si se cae a las 2 AM, nadie te avisa</h3>
+            <p>Te enteras cuando un cliente te escribe molesto al día siguiente. El daño ya está hecho.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="agitation" role="complementary">
+        <p>Y cuando el problema explota, el costo es mucho mayor: reparación de emergencia, datos perdidos sin backup, días fuera de línea, clientes que no vuelven.</p>
+        <div class="agitation-stat">
+          <div class="num">$300–$1,500</div>
+          <div class="label">Costo promedio de recuperación ante hackeo</div>
+          <div class="sub">vs. $39/mes de mantenimiento preventivo</div>
+        </div>
+        <p class="agitation-bridge">Para eso existe WeCare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ BENEFICIOS ════════ -->
+<section id="beneficios" aria-labelledby="ben-heading">
+  <div class="wrap">
+    <p class="eyebrow">El servicio</p>
+    <h2 class="h-xl" id="ben-heading" style="max-width:520px;">
+      Mantenimiento WordPress que trabaja mientras tú trabajas en tu negocio
+    </h2>
+    <p class="body-md" style="margin-top:12px; max-width:440px;">
+      Nos encargamos de todo lo técnico. Tú solo recibes el reporte.
+    </p>
+
+    <!-- Lista numerada editorial — sin tarjetas idénticas -->
+    <div class="benefits-layout">
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">01</span>
+        <div class="benefit-left">
+          <h3>Monitoreo cada 5 minutos, 24/7</h3>
+          <span class="benefit-tag">Tiempo real</span>
+        </div>
+        <p class="benefit-right">Si algo falla en tu sitio, lo sabemos antes que tú. Tiempo de respuesta garantizado, siempre.</p>
+      </div>
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">02</span>
+        <div class="benefit-left">
+          <h3>Backups diarios en la nube</h3>
+          <span class="benefit-tag">AWS S3</span>
+        </div>
+        <p class="benefit-right">Tu sitio guardado en AWS cada día. Si algo sale mal, lo restauramos sin perder nada.</p>
+      </div>
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">03</span>
+        <div class="benefit-left">
+          <h3>Seguridad antes de que sea un problema</h3>
+          <span class="benefit-tag">Preventivo</span>
+        </div>
+        <p class="benefit-right">Actualizamos plugins, temas y WordPress antes de que una vulnerabilidad sea un riesgo real.</p>
+      </div>
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">04</span>
+        <div class="benefit-left">
+          <h3>Reporte mensual el día 5</h3>
+          <span class="benefit-tag">Sin tecnicismos</span>
+        </div>
+        <p class="benefit-right">Un informe claro de todo lo que hicimos en tu sitio. Sin tecnicismos. Sin sorpresas.</p>
+      </div>
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">05</span>
+        <div class="benefit-left">
+          <h3>Velocidad optimizada</h3>
+          <span class="benefit-tag">SEO + UX</span>
+        </div>
+        <p class="benefit-right">Un sitio rápido vende más y posiciona mejor en Google. Lo mantenemos así sin que tengas que pedirlo.</p>
+      </div>
+      <div class="benefit-row">
+        <span class="benefit-num" aria-hidden="true">06</span>
+        <div class="benefit-left">
+          <h3>Precio fijo, sin cobros de emergencia</h3>
+          <span class="benefit-tag">Tranquilidad</span>
+        </div>
+        <p class="benefit-right">Sabes exactamente cuánto pagas cada mes. Sin facturas inesperadas cuando algo falla.</p>
+      </div>
+    </div>
+
+    <div class="promise-strip">
+      <blockquote>"Si tu sitio se cae, te avisamos antes de que tú lo notes."</blockquote>
+      <a href="#" class="btn btn-white btn-md">Obtener mi diagnóstico gratuito</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ CÓMO FUNCIONA ════════ -->
+<section id="como-funciona" aria-labelledby="proc-heading">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-inv">El proceso</p>
+    <h2 class="h-xl" id="proc-heading" style="color:#fff; max-width:440px;">
+      Empezar es simple. En 3 pasos.
+    </h2>
+    <p class="body-md" style="margin-top:12px; color:rgba(255,255,255,.55); max-width:420px;">
+      Sin contratos complicados, sin reuniones técnicas interminables.
+    </p>
+
+    <div class="steps-grid" role="list">
+      <div class="step-card" role="listitem">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3>Diagnostica</h3>
+        <p>Solicita el análisis gratuito. En minutos sabes cómo está tu web: seguridad, velocidad y nivel de riesgo.</p>
+      </div>
+      <div class="step-card" role="listitem">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3>Elige tu plan</h3>
+        <p>Te recomendamos el plan que mejor se ajusta al diagnóstico. Sin presiones. Decides tú.</p>
+      </div>
+      <div class="step-card" role="listitem">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3>Descansa</h3>
+        <p>Nos encargamos de todo. Recibes tu reporte de bienvenida y luego el mensual cada día 5.</p>
+      </div>
+    </div>
+
+    <p class="steps-meta">Setup completo en 1–3 días hábiles · Email de bienvenida en máx. 2 horas tras el pago</p>
+
+    <div class="steps-cta">
+      <a href="#" class="btn btn-white btn-lg">Obtener mi diagnóstico gratuito</a>
+      <p class="mc-inv">Sin compromiso · Resultado en minutos</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ PLANES ════════ -->
+<section id="planes" aria-labelledby="plan-heading">
+  <div class="wrap">
+    <div class="plans-header">
+      <div>
+        <p class="eyebrow">Precios</p>
+        <h2 class="h-xl" id="plan-heading">Un plan para cada negocio</h2>
+        <p class="body-md" style="margin-top:8px;">Sin permanencia en el plan mensual. Sin letra chica.</p>
+      </div>
+      <a href="#" class="btn btn-green btn-md" style="flex-shrink:0;">Obtener mi diagnóstico gratuito</a>
+    </div>
+
+    <div class="plans-grid">
+      <!-- Básico -->
+      <div class="plan-card">
+        <p class="plan-name">Básico</p>
+        <div class="plan-price"><sup>$</sup>39<span class="per">/mes</span></div>
+        <span class="plan-response r48">Respuesta en 48h</span>
+        <div class="plan-div" aria-hidden="true"></div>
+        <ul class="plan-features" role="list">
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Monitoreo 24/7</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Backups diarios en AWS</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Actualizaciones de seguridad</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reporte mensual el día 5</li>
+          <li class="pf-item off"><span class="pf-dash" aria-label="No incluido">–</span>Optimización de velocidad</li>
+          <li class="pf-item off"><span class="pf-dash" aria-label="No incluido">–</span>Sin cobros de emergencia</li>
+          <li class="pf-item off"><span class="pf-dash" aria-label="No incluido">–</span>Recuperación ante hackeo</li>
+        </ul>
+        <a href="#" class="btn btn-ghost btn-md plan-cta">Obtener mi diagnóstico gratuito</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="plan-card featured" aria-label="Plan Pro, el más popular">
+        <span class="plan-badge" aria-hidden="true">Más popular</span>
+        <p class="plan-name">Pro</p>
+        <div class="plan-price"><sup>$</sup>69<span class="per">/mes</span></div>
+        <span class="plan-response r24">Respuesta en 24h</span>
+        <div class="plan-div" aria-hidden="true"></div>
+        <ul class="plan-features" role="list">
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Monitoreo 24/7</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Backups diarios en AWS</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Actualizaciones de seguridad</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reporte mensual el día 5</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Optimización de velocidad</li>
+          <li class="pf-item off"><span class="pf-dash" aria-label="No incluido">–</span>Sin cobros de emergencia</li>
+          <li class="pf-item off"><span class="pf-dash" aria-label="No incluido">–</span>Recuperación ante hackeo</li>
+        </ul>
+        <a href="#" class="btn btn-green btn-md plan-cta">Obtener mi diagnóstico gratuito</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="plan-card">
+        <p class="plan-name">Premium</p>
+        <div class="plan-price"><sup>$</sup>119<span class="per">/mes</span></div>
+        <span class="plan-response r12">Respuesta en 12h</span>
+        <div class="plan-div" aria-hidden="true"></div>
+        <ul class="plan-features" role="list">
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Monitoreo 24/7</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Backups diarios en AWS</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Actualizaciones de seguridad</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Reporte mensual el día 5</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Optimización de velocidad</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sin cobros de emergencia</li>
+          <li class="pf-item"><span class="pf-check" aria-label="Incluido"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Recuperación ante hackeo</li>
+        </ul>
+        <a href="#" class="btn btn-ghost btn-md plan-cta">Obtener mi diagnóstico gratuito</a>
+      </div>
+    </div>
+
+    <div class="annual-note">
+      <div>
+        <p><strong>Plan anual:</strong> Básico $390 · Pro $690 · Premium $1,190</p>
+        <p style="margin-top:4px;">Equivale a pagar 10 meses y recibir 12.</p>
+      </div>
+      <a href="#" class="btn btn-ghost btn-sm" style="flex-shrink:0;">Ver plan anual</a>
+    </div>
+
+    <ul class="plan-legal" role="list">
+      <li>1 sitio por plan — sitios adicionales requieren un plan separado</li>
+      <li>No incluye edición de contenido</li>
+      <li>El servicio inicia cuando recibimos los accesos, no cuando se realiza el pago</li>
+      <li>Plan anual: reembolso proporcional si cancelas</li>
+      <li>El setup fee se define tras el diagnóstico, según la configuración actual del sitio</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ════════ PRUEBA SOCIAL ════════ -->
+<section id="prueba-social" aria-labelledby="ps-heading">
+  <div class="wrap">
+    <div class="social-header">
+      <div>
+        <p class="eyebrow eyebrow-inv">Confianza</p>
+        <h2 class="h-xl" id="ps-heading" style="color:#fff; max-width:460px;">
+          Lo que protege WeCare protege de verdad
+        </h2>
+      </div>
+      <div class="auth-chips" role="list" aria-label="Stack tecnológico">
+        <span class="auth-chip" role="listitem">WordPress</span>
+        <span class="auth-chip" role="listitem">Amazon AWS</span>
+        <span class="auth-chip" role="listitem">Cloudflare</span>
+        <span class="auth-chip" role="listitem">Google Analytics</span>
+      </div>
+    </div>
+
+    <div class="commits-grid" role="list">
+      <div class="commit" role="listitem">
+        <span class="commit-dot" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Si tu sitio se cae, te avisamos antes de que tú lo notes.
+      </div>
+      <div class="commit" role="listitem">
+        <span class="commit-dot" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Backups diarios: si algo falla, tu sitio vuelve como si nada.
+      </div>
+      <div class="commit" role="listitem">
+        <span class="commit-dot" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Reporte el día 5 de cada mes, sin excusas.
+      </div>
+      <div class="commit" role="listitem">
+        <span class="commit-dot" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5L8.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        Precio fijo. Sin sorpresas en tu factura.
+      </div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-avatar" aria-hidden="true">Foto</div>
+        <p class="testi-quote">"Testimonio real pendiente de recopilar."</p>
+        <span class="testi-name">Nombre · Empresa</span>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar" aria-hidden="true">Foto</div>
+        <p class="testi-quote">"Testimonio real pendiente de recopilar."</p>
+        <span class="testi-name">Nombre · Empresa</span>
+      </div>
+      <div class="testi-card">
+        <div class="testi-avatar" aria-hidden="true">Foto</div>
+        <p class="testi-quote">"Testimonio real pendiente de recopilar."</p>
+        <span class="testi-name">Nombre · Empresa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ FAQ ════════ -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="faq-layout">
+
+      <div class="faq-sidebar">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="h-l" id="faq-heading">Las dudas más comunes, respondidas sin rodeos.</h2>
+        <p class="body-md" style="margin-top:16px;">
+          Si tienes una pregunta que no está aquí, escríbenos directamente.
+        </p>
+        <p class="faq-wa" style="margin-top:16px;">
+          <a href="#">Escríbenos por WhatsApp →</a>
+        </p>
+      </div>
+
+      <div class="faq-list" role="list">
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa1">
+            ¿Qué incluye exactamente el mantenimiento?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa1">Cubre todo lo técnico que tu sitio necesita: monitoreo 24/7, backups diarios en AWS, actualizaciones de plugins, temas y WordPress, optimización de velocidad y un reporte mensual el día 5. Lo que no incluye: edición o creación de contenido en tu sitio.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa2">
+            Si mi hosting tiene seguridad, ¿WeCare es necesario?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa2">La mayoría de los hostings ofrecen medidas básicas, como un seguro de auto básico. WeCare es el mantenimiento activo que completa esa protección: actualizaciones preventivas, monitoreo constante y backups independientes en la nube. Son cosas distintas.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa3">
+            ¿Puedo hacerlo yo solo?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa3">Sí, puedes. La pregunta real es: ¿tienes tiempo para hacerlo cada semana, de forma consistente, sin saltarte ningún paso? Nuestros clientes nos contratan porque su tiempo vale más aplicado a su negocio que a actualizaciones técnicas.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa4">
+            ¿Es caro para lo que hace?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa4">Un hackeo de recuperación básica cuesta entre $300 y $1,500. Una emergencia de sitio caído en fin de semana, más. El plan Básico de WeCare es $39 al mes: menos de lo que cuesta un café al día. Y sin sorpresas.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa5">
+            ¿Qué pasa si no me gusta el servicio?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa5">En el plan mensual, no hay permanencia. Cancelas cuando quieras. En el plan anual, hacemos reembolso proporcional si decides salir.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa6">
+            ¿Cuándo empieza el servicio?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa6">El periodo comienza cuando nos envías los accesos a tu sitio, no cuando realizas el pago. El setup técnico toma entre 1 y 3 días hábiles, y recibes tu email de bienvenida en máximo 2 horas tras confirmar el pago.</div>
+        </div>
+        <div class="faq-item" role="listitem">
+          <button class="faq-btn" aria-expanded="false" aria-controls="fa7">
+            ¿Qué es el diagnóstico gratuito?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer" id="fa7">Es un análisis automático de tu sitio WordPress que revisa el estado de seguridad, velocidad, actualizaciones pendientes y nivel de riesgo. Te lo entregamos gratis, sin compromiso, y con base en él te recomendamos el plan más adecuado.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ CIERRE ════════ -->
+<section id="cierre" aria-labelledby="cierre-heading">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-inv">Empieza hoy</p>
+    <h2 class="h-xl" id="cierre-heading" style="color:#fff; margin-bottom:var(--s20); max-width:540px;">
+      Tu sitio WordPress merece atención todos los días. No solo cuando algo falla.
+    </h2>
+    <p class="body-lg" style="color:rgba(255,255,255,.75); max-width:500px; margin-bottom:var(--s24);">
+      WeCare hace exactamente eso: mantenimiento preventivo, constante y sin tecnicismos.
+    </p>
+    <p class="cierre-promise">"Si tu sitio se cae, te avisamos antes de que tú lo notes."</p>
+    <div style="display:flex; flex-direction:column; align-items:flex-start; gap:var(--s8);">
+      <a href="#" class="btn btn-white btn-lg">Obtener mi diagnóstico gratuito</a>
+      <p class="mc-inv">Sin compromiso · Resultado en minutos · Plan mensual sin permanencia</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════ FOOTER ════════ -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-mark" aria-hidden="true">
+            <svg viewBox="0 0 13 13" fill="none"><path d="M6.5 1C3.46 1 1 3.46 1 6.5S3.46 12 6.5 12 12 9.54 12 6.5 9.54 1 6.5 1zm1.75 6.75-2.25-1.12V3.5h.75v2.87l2 1-.5.38z" fill="white"/></svg>
+          </div>
+          WeCare
+        </div>
+        <p class="footer-tag">Mantenimiento WordPress para negocios en Ecuador. Operación 100% remota.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Servicio</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#para-quien">Para quién es</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contacto</p>
+        <ul class="footer-links" role="list">
+          <li><a href="#">WhatsApp</a></li>
+          <li><a href="#">Email</a></li>
+          <li><a href="#">Diagnóstico gratuito</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-div" aria-hidden="true"></div>
+    <div class="footer-bottom">
+      <span class="footer-copy">WeCare &copy; 2026 &middot; Ecuador</span>
+      <div class="footer-legal">
+        <a href="#">Política de privacidad</a>
+        <a href="#">Términos del servicio</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════ WA FLOAT ════════ -->
+<a href="#" class="wa-float" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.115 1.532 5.843L.054 23.447a.5.5 0 00.614.614l5.604-1.478A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.943 0-3.76-.523-5.32-1.432l-.38-.222-3.933 1.037 1.037-3.933-.222-.38A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  <span>¿Tienes dudas?</span>
+</a>
+
+
+<script>
+  document.querySelectorAll('.faq-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-btn').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        b.querySelector('.faq-icon').textContent = '+';
+        b.nextElementSibling.style.display = 'none';
+      });
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('.faq-icon').textContent = '−';
+        btn.nextElementSibling.style.display = 'block';
+      }
+    });
+  });
+  document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+</script>
+
+</body>
+</html>

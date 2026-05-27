@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeCare — Diseño v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ──────────────────────────────────────────
+       TOKENS
+    ────────────────────────────────────────── */
+    :root {
+      --p-100: #9cd5b8;
+      --p-200: #6bc094;
+      --p-300: #44a071;
+      --p-400: #2f6e4e;
+      --p-500: #1a3d2b;
+      --p-600: #112a1e;   /* más oscuro para hover en dark */
+
+      --s-200: #dea76b;
+      --s-300: #c47b2b;
+      --s-400: #986021;
+
+      --n-0:   oklch(99% 0.006 150);   /* base off-white */
+      --n-50:  oklch(97% 0.010 150);
+      --n-100: oklch(95% 0.012 150);
+      --n-200: oklch(91% 0.010 150);
+      --n-300: #c8c8c8;
+      --n-600: #8e8e8e;
+      --n-700: #707070;
+      --n-800: #555555;
+      --n-900: #3a3a3a;
+      --n-1000: #222222;
+
+      --display: 'Atkinson Hyperlegible Next', sans-serif;
+      --body:    'Rubik', sans-serif;
+
+      --s4:4px; --s8:8px; --s12:12px; --s16:16px; --s20:20px;
+      --s24:24px; --s32:32px; --s40:40px; --s48:48px; --s64:64px;
+      --s80:80px; --s96:96px; --s120:120px;
+
+      --r-sm:  5px;
+      --r-md:  12px;
+      --r-lg:  20px;
+      --r-full:9999px;
+
+      --max-w:    1140px;
+      --max-text: 640px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--n-1000);
+      background: var(--n-0);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ──────────────────────────────────────────
+       LAYOUT
+    ────────────────────────────────────────── */
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--s32); }
+
+    /* ──────────────────────────────────────────
+       TYPE
+    ────────────────────────────────────────── */
+    .d-xl {
+      font-family: var(--display);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .d-l {
+      font-family: var(--display);
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .h-xl {
+      font-family: var(--display);
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .h-l {
+      font-family: var(--display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .h-m {
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s8);
+      font-family: var(--body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: var(--s20);
+    }
+    .eyebrow-dark { color: rgba(255,255,255,.45); }
+    .eyebrow-dark::before { content:''; display:block; width:18px; height:1.5px; background: var(--s-300); flex-shrink:0; }
+    .eyebrow-light { color: var(--p-400); }
+    .eyebrow-light::before { content:''; display:block; width:18px; height:1.5px; background: var(--p-300); flex-shrink:0; }
+
+    /* ──────────────────────────────────────────
+       BUTTONS
+    ────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s8);
+      font-family: var(--body);
+      font-weight: 600;
+      line-height: 1;
+      border-radius: var(--r-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s ease, box-shadow .15s ease, transform .1s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { padding: 18px 36px; font-size: 16px; }
+    .btn-md { padding: 13px 24px; font-size: 14px; }
+    .btn-sm { padding: 10px 18px; font-size: 13px; }
+
+    /* Ámbar — CTA principal en fondo oscuro */
+    .btn-amber {
+      background: var(--s-300);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(196,123,43,.35);
+    }
+    .btn-amber:hover { background: var(--s-400); box-shadow: 0 4px 20px rgba(196,123,43,.4); }
+
+    /* Verde — CTA sobre fondo claro */
+    .btn-green {
+      background: var(--p-400);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(47,110,78,.25);
+    }
+    .btn-green:hover { background: var(--p-500); box-shadow: 0 4px 16px rgba(47,110,78,.3); }
+
+    /* Ghost blanco — sobre fondo oscuro */
+    .btn-ghost-white {
+      background: transparent;
+      color: rgba(255,255,255,.8);
+      border-color: rgba(255,255,255,.25);
+    }
+    .btn-ghost-white:hover { background: rgba(255,255,255,.07); color: #fff; }
+
+    .microcopy {
+      font-size: 12px;
+      color: rgba(255,255,255,.38);
+      margin-top: var(--s12);
+    }
+    .microcopy-light {
+      font-size: 12px;
+      color: var(--n-600);
+      margin-top: var(--s12);
+    }
+
+    /* ──────────────────────────────────────────
+       NAVBAR — negro con hero, sin separación visual
+    ────────────────────────────────────────── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: oklch(9% 0.025 152);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--s32);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--s10, 10px);
+    }
+    .nav-mark {
+      width: 26px; height: 26px;
+      background: var(--s-300);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-mark svg { width: 13px; height: 13px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--s32);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,.55);
+      text-decoration: none;
+      transition: color .14s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--s-300);
+      color: #fff;
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--r-md);
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .nav-cta:hover { background: var(--s-400); }
+
+    /* ──────────────────────────────────────────
+       1. HERO — 60% near-black / 30% forest green panel / 10% amber
+    ────────────────────────────────────────── */
+    #hero {
+      background: oklch(9% 0.025 152);
+      padding: var(--s64) 0 0;
+      overflow: hidden;
+    }
+
+    /* Titular — full width, domina antes del split */
+    .hero-headline {
+      padding-bottom: var(--s48);
+      margin-bottom: var(--s48);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(58px, 7.5vw, 100px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: oklch(96% 0.006 80);
+      max-width: 900px;
+    }
+    .hero-h1 .amber { color: var(--s-200); }
+
+    /* Split inferior: texto/CTA izquierda | mockup derecha */
+    .hero-body {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: var(--s64);
+      align-items: end;
+    }
+
+    .hero-cta-col {
+      padding-bottom: var(--s64);
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.48);
+      margin-bottom: var(--s32);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s12);
+    }
+
+    .hero-trust {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s12);
+      margin-top: var(--s40);
+      padding-top: var(--s32);
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: var(--s10, 10px);
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,.38);
+    }
+    .trust-item svg { width: 13px; height: 13px; flex-shrink: 0; color: var(--p-300); }
+
+    /* Panel verde — 30% del 60-30-10 */
+    .hero-visual-col {
+      background: var(--p-500);
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+      padding: var(--s32) var(--s32) 0;
+      align-self: end;
+    }
+
+    /* Mockup — activity log */
+    .monitor-card {
+      background: oklch(14% 0.04 152);
+      border: 1px solid rgba(255,255,255,.07);
+      border-bottom: none;
+      border-radius: var(--r-md) var(--r-md) 0 0;
+      padding: var(--s20) var(--s24) var(--s28);
+    }
+    .mon-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--s20);
+      padding-bottom: var(--s16);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .mon-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--s8);
+    }
+    .mon-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 6px rgba(74,222,128,.6);
+      flex-shrink: 0;
+    }
+    .mon-title {
+      font-family: var(--body);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,.8);
+      letter-spacing: .04em;
+    }
+    .mon-domain {
+      font-family: var(--body);
+      font-size: 11px;
+      color: rgba(255,255,255,.28);
+      letter-spacing: .02em;
+    }
+    .mon-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: var(--s8) var(--s12);
+      align-items: start;
+      padding: var(--s12) 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .mon-row:last-child { border-bottom: none; }
+    .mon-time {
+      font-family: var(--body);
+      font-size: 10px;
+      color: rgba(255,255,255,.22);
+      padding-top: 2px;
+      letter-spacing: .02em;
+    }
+    .mon-event { }
+    .mon-event-name {
+      font-family: var(--body);
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,.85);
+      line-height: 1.3;
+    }
+    .mon-event-detail {
+      font-family: var(--body);
+      font-size: 10px;
+      color: rgba(255,255,255,.28);
+      margin-top: 2px;
+    }
+    .mon-badge {
+      font-family: var(--body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      padding: 3px 8px;
+      border-radius: var(--r-full);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .badge-ok {
+      background: rgba(74,222,128,.12);
+      color: #4ade80;
+    }
+    .badge-live {
+      background: rgba(196,123,43,.15);
+      color: var(--s-200);
+    }
+    .mon-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--s20);
+      padding-top: var(--s16);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .mon-next {
+      font-size: 10px;
+      color: rgba(255,255,255,.25);
+    }
+    .mon-next strong { color: rgba(255,255,255,.5); font-weight: 600; }
+    .mon-scan {
+      font-size: 10px;
+      color: rgba(255,255,255,.25);
+    }
+
+    /* ──────────────────────────────────────────
+       2. TECH STRIP
+    ────────────────────────────────────────── */
+    #tech-strip {
+      background: oklch(15% 0.04 152);
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: var(--s16) 0;
+    }
+    .tech-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s40);
+      flex-wrap: wrap;
+    }
+    .ts-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.2);
+    }
+    .ts-sep { width: 1px; height: 12px; background: rgba(255,255,255,.1); }
+    .ts-name {
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,.28);
+      letter-spacing: .04em;
+    }
+
+    /* ──────────────────────────────────────────
+       3. PARA QUIÉN — fondo claro, 2 columnas
+    ────────────────────────────────────────── */
+    #para-quien {
+      background: var(--n-0);
+      padding: var(--s96) 0;
+      border-bottom: 1px solid var(--n-200);
+    }
+    .pq-header {
+      max-width: 560px;
+      margin-bottom: var(--s64);
+    }
+    .pq-header p {
+      font-size: 17px;
+      color: var(--n-700);
+      line-height: 1.65;
+      margin-top: var(--s16);
+    }
+    .pq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--n-200);
+      border: 1px solid var(--n-200);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .pq-col {
+      background: var(--n-0);
+      padding: var(--s40);
+    }
+    .pq-col-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: var(--s24);
+    }
+    .pq-col-yes .pq-col-label { color: var(--p-400); }
+    .pq-col-no .pq-col-label { color: var(--n-600); }
+    .pq-col-no { background: var(--n-50); }
+    .pq-list { list-style: none; display: flex; flex-direction: column; gap: var(--s16); }
+    .pq-item {
+      display: flex;
+      align-items: start;
+      gap: var(--s12);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--n-900);
+    }
+    .pq-item svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+    .pq-yes svg { color: var(--p-400); }
+    .pq-no svg { color: var(--n-400); }
+    .pq-no .pq-item { color: var(--n-700); }
+    .pq-callout {
+      margin-top: var(--s48);
+      padding: var(--s20) var(--s28);
+      background: oklch(97% 0.015 150);
+      border: 1px solid oklch(91% 0.020 150);
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--p-500);
+      text-align: center;
+    }
+
+    /* ──────────────────────────────────────────
+       4. EL PROBLEMA — fondo oscuro
+    ────────────────────────────────────────── */
+    #problema {
+      background: var(--p-500);
+      padding: var(--s96) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #problema::before {
+      content: '';
+      position: absolute;
+      bottom: -120px; right: -120px;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse, rgba(196,123,43,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .prob-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--s80);
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .prob-h { color: #fff; margin-bottom: var(--s48); }
+    .prob-list { list-style: none; display: flex; flex-direction: column; gap: var(--s32); }
+    .prob-item {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: var(--s16);
+      align-items: start;
+    }
+    .prob-num {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,.2);
+      padding-top: 2px;
+    }
+    .prob-title {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255,255,255,.88);
+      margin-bottom: var(--s4);
+    }
+    .prob-body {
+      font-size: 14px;
+      color: rgba(255,255,255,.42);
+      line-height: 1.6;
+    }
+    .prob-stat-card {
+      background: oklch(14% 0.04 152);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--r-lg);
+      padding: var(--s40);
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      margin-bottom: var(--s12);
+    }
+    .stat-number {
+      font-family: var(--display);
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--s-200);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--s8);
+    }
+    .stat-sub {
+      font-size: 13px;
+      color: rgba(255,255,255,.35);
+      line-height: 1.5;
+      margin-bottom: var(--s32);
+    }
+    .stat-divider {
+      height: 1px;
+      background: rgba(255,255,255,.07);
+      margin-bottom: var(--s24);
+    }
+    .stat-vs {
+      font-size: 12px;
+      color: rgba(255,255,255,.3);
+      line-height: 1.6;
+    }
+    .stat-vs strong { color: var(--p-200); font-weight: 600; }
+
+    /* ──────────────────────────────────────────
+       5. EL SERVICIO — blanco, editorial rows
+    ────────────────────────────────────────── */
+    #servicio {
+      background: var(--n-0);
+      padding: var(--s96) 0;
+    }
+    .serv-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s64);
+      align-items: end;
+      margin-bottom: var(--s64);
+      padding-bottom: var(--s48);
+      border-bottom: 1px solid var(--n-200);
+    }
+    .serv-header p {
+      font-size: 17px;
+      color: var(--n-700);
+      line-height: 1.65;
+    }
+    .serv-list { display: flex; flex-direction: column; }
+    .serv-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 1fr;
+      gap: var(--s24);
+      align-items: start;
+      padding: var(--s32) 0;
+      border-bottom: 1px solid var(--n-200);
+      position: relative;
+    }
+    .serv-row:last-child { border-bottom: none; }
+    .serv-n {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--n-300);
+      padding-top: 4px;
+      letter-spacing: .06em;
+    }
+    .serv-name-wrap {}
+    .serv-name {
+      font-family: var(--display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--n-1000);
+      margin-bottom: var(--s8);
+    }
+    .serv-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+      background: oklch(95% 0.018 150);
+      color: var(--p-400);
+    }
+    .serv-desc {
+      font-size: 14px;
+      color: var(--n-700);
+      line-height: 1.65;
+    }
+    .serv-row:hover .serv-n { color: var(--p-400); }
+    .serv-row:hover .serv-name { color: var(--p-500); }
+    .serv-row { transition: background .15s; }
+    .serv-row:hover { background: oklch(98% 0.010 150); }
+
+    /* ──────────────────────────────────────────
+       6. CÓMO FUNCIONA — verde oscuro, timeline horizontal
+    ────────────────────────────────────────── */
+    #proceso {
+      background: var(--p-600, #112a1e);
+      padding: var(--s96) 0;
+    }
+    .proceso-header { margin-bottom: var(--s64); }
+    .proceso-header .d-l { color: #fff; }
+    .proceso-header p { font-size: 16px; color: rgba(255,255,255,.45); margin-top: var(--s16); }
+    .timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      position: relative;
+    }
+    /* línea conectora horizontal */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(33.33% / 2);
+      right: calc(33.33% / 2);
+      height: 1px;
+      background: rgba(255,255,255,.1);
+      z-index: 0;
+    }
+    .tl-step {
+      padding: 0 var(--s32) var(--s40) 0;
+      position: relative;
+      z-index: 1;
+    }
+    .tl-step:last-child { padding-right: 0; }
+    .tl-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--s16);
+      margin-bottom: var(--s28);
+    }
+    .tl-num {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(255,255,255,.9);
+      flex-shrink: 0;
+    }
+    .tl-step:nth-child(1) .tl-num { background: var(--s-300); border-color: var(--s-300); color: #fff; }
+    .tl-step-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: var(--s12);
+    }
+    .tl-step-body {
+      font-size: 14px;
+      color: rgba(255,255,255,.42);
+      line-height: 1.65;
+    }
+    .tl-step-detail {
+      display: inline-block;
+      margin-top: var(--s16);
+      font-size: 12px;
+      color: rgba(255,255,255,.25);
+      font-style: italic;
+    }
+    .proceso-cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s24);
+      margin-top: var(--s64);
+      padding-top: var(--s48);
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .proceso-cta-row p {
+      font-size: 13px;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ──────────────────────────────────────────
+       7. PRECIOS — blanco
+    ────────────────────────────────────────── */
+    #precios {
+      background: var(--n-0);
+      padding: var(--s96) 0;
+      border-top: 1px solid var(--n-200);
+    }
+    .precios-header { margin-bottom: var(--s64); }
+    .precios-header p {
+      font-size: 17px;
+      color: var(--n-700);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-top: var(--s16);
+    }
+    .planes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s24);
+      align-items: start;
+    }
+    .plan-card {
+      border: 1px solid var(--n-200);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      background: var(--n-0);
+      transition: box-shadow .2s ease, border-color .2s ease;
+    }
+    .plan-card:hover {
+      box-shadow: 0 8px 32px rgba(26,61,43,.09);
+      border-color: oklch(88% 0.025 150);
+    }
+    .plan-card.featured {
+      border-color: var(--p-400);
+      box-shadow: 0 8px 40px rgba(47,110,78,.14);
+    }
+    .plan-top {
+      padding: var(--s32) var(--s32) var(--s24);
+      border-bottom: 1px solid var(--n-200);
+    }
+    .plan-card.featured .plan-top {
+      background: var(--p-500);
+      border-bottom-color: rgba(255,255,255,.07);
+    }
+    .plan-badge {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+      background: var(--s-300);
+      color: #fff;
+      margin-bottom: var(--s16);
+    }
+    .plan-name {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: var(--s8);
+    }
+    .plan-card:not(.featured) .plan-name { color: var(--n-1000); }
+    .plan-card.featured .plan-name { color: #fff; }
+    .plan-desc {
+      font-size: 13px;
+      color: var(--n-700);
+      line-height: 1.55;
+    }
+    .plan-card.featured .plan-desc { color: rgba(255,255,255,.5); }
+    .plan-price-wrap {
+      padding: var(--s24) var(--s32);
+      border-bottom: 1px solid var(--n-200);
+    }
+    .plan-card.featured .plan-price-wrap { border-bottom-color: rgba(255,255,255,.07); }
+    .plan-price {
+      font-family: var(--display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--n-1000);
+    }
+    .plan-card.featured .plan-price { color: #fff; }
+    .plan-period {
+      font-size: 13px;
+      color: var(--n-600);
+      margin-left: var(--s4);
+    }
+    .plan-card.featured .plan-period { color: rgba(255,255,255,.4); }
+    .plan-anual {
+      font-size: 12px;
+      color: var(--p-400);
+      margin-top: var(--s8);
+      font-weight: 500;
+    }
+    .plan-card.featured .plan-anual { color: var(--s-200); }
+    .plan-features {
+      padding: var(--s24) var(--s32) var(--s32);
+    }
+    .plan-card.featured .plan-features { background: var(--p-500); }
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: var(--s12); }
+    .feature-item {
+      display: flex;
+      align-items: start;
+      gap: var(--s10, 10px);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--n-800);
+    }
+    .plan-card.featured .feature-item { color: rgba(255,255,255,.65); }
+    .feature-item svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; color: var(--p-400); }
+    .plan-card.featured .feature-item svg { color: var(--p-200); }
+    .plan-cta {
+      padding: 0 var(--s32) var(--s32);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s8);
+    }
+    .plan-card.featured .plan-cta { background: var(--p-500); }
+    .plan-cta-btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      font-family: var(--body);
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--r-md);
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .plan-card:not(.featured) .plan-cta-btn {
+      background: oklch(95% 0.018 150);
+      color: var(--p-500);
+    }
+    .plan-card:not(.featured) .plan-cta-btn:hover { background: oklch(92% 0.022 150); }
+    .plan-card.featured .plan-cta-btn {
+      background: var(--s-300);
+      color: #fff;
+    }
+    .plan-card.featured .plan-cta-btn:hover { background: var(--s-400); }
+    .plan-cta-note {
+      font-size: 11px;
+      color: var(--n-600);
+      text-align: center;
+    }
+    .plan-card.featured .plan-cta-note { color: rgba(255,255,255,.3); }
+
+    .precios-notas {
+      margin-top: var(--s40);
+      padding: var(--s24) var(--s28);
+      background: var(--n-50);
+      border: 1px solid var(--n-200);
+      border-radius: var(--r-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s8) var(--s32);
+    }
+    .nota-item {
+      font-size: 12px;
+      color: var(--n-700);
+      display: flex;
+      align-items: center;
+      gap: var(--s6, 6px);
+    }
+    .nota-item::before { content: '·'; color: var(--n-300); font-size: 16px; }
+
+    /* ──────────────────────────────────────────
+       8. GARANTÍAS — fondo verde oscuro
+    ────────────────────────────────────────── */
+    #garantias {
+      background: var(--p-500);
+      padding: var(--s96) 0;
+    }
+    .gar-header { margin-bottom: var(--s64); }
+    .gar-title { color: #fff; }
+    .gar-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,.45);
+      margin-top: var(--s16);
+      max-width: 480px;
+    }
+    .gar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s4);
+    }
+    .gar-item {
+      display: flex;
+      align-items: start;
+      gap: var(--s20);
+      padding: var(--s28) var(--s32);
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--r-md);
+      transition: background .15s;
+    }
+    .gar-item:hover { background: rgba(255,255,255,.05); }
+    .gar-icon {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      background: rgba(196,123,43,.12);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gar-icon svg { width: 18px; height: 18px; color: var(--s-200); }
+    .gar-content {}
+    .gar-name {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      color: rgba(255,255,255,.88);
+      margin-bottom: var(--s6, 6px);
+    }
+    .gar-body {
+      font-size: 13px;
+      color: rgba(255,255,255,.38);
+      line-height: 1.6;
+    }
+    /* Tech badges en garantías */
+    .gar-tech-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s12);
+      margin-top: var(--s48);
+      flex-wrap: wrap;
+    }
+    .gar-tech-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.2);
+    }
+    .gar-tech-badge {
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ──────────────────────────────────────────
+       9. FAQ
+    ────────────────────────────────────────── */
+    #faq {
+      background: var(--n-0);
+      padding: var(--s96) 0;
+      border-top: 1px solid var(--n-200);
+    }
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--s80);
+      align-items: start;
+    }
+    .faq-sidebar { position: sticky; top: 80px; }
+    .faq-sidebar-title { color: var(--n-1000); margin-bottom: var(--s16); }
+    .faq-sidebar-sub {
+      font-size: 14px;
+      color: var(--n-700);
+      line-height: 1.6;
+      margin-bottom: var(--s32);
+    }
+    .faq-wa {
+      display: flex;
+      align-items: center;
+      gap: var(--s10, 10px);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--p-400);
+      text-decoration: none;
+    }
+    .faq-wa:hover { color: var(--p-500); }
+    .faq-wa svg { width: 18px; height: 18px; }
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--n-200);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--n-200); }
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s16);
+      padding: var(--s20) 0;
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--n-1000);
+      user-select: none;
+      list-style: none;
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q svg {
+      width: 18px; height: 18px;
+      color: var(--n-400);
+      flex-shrink: 0;
+      transition: transform .2s ease;
+    }
+    details[open] .faq-q svg { transform: rotate(45deg); }
+    .faq-a {
+      padding: 0 0 var(--s20);
+      font-size: 14px;
+      color: var(--n-700);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ──────────────────────────────────────────
+       10. CIERRE
+    ────────────────────────────────────────── */
+    #cierre {
+      background: var(--p-500);
+      padding: var(--s96) 0 var(--s120);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #cierre::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse, rgba(196,123,43,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cierre-inner { position: relative; z-index: 1; }
+    .cierre-promise {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--s-200);
+      border: 1px solid rgba(196,123,43,.25);
+      border-radius: var(--r-full);
+      padding: 6px 18px;
+      margin-bottom: var(--s32);
+    }
+    .cierre-h { color: #fff; max-width: 680px; margin: 0 auto var(--s24); }
+    .cierre-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,.5);
+      max-width: 480px;
+      margin: 0 auto var(--s48);
+      line-height: 1.65;
+    }
+    .cierre-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s16);
+    }
+
+    /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+    footer {
+      background: oklch(12% 0.04 152);
+      padding: var(--s32) 0;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--s16);
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.22); }
+    .footer-links { display: flex; gap: var(--s24); list-style: none; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,.22); text-decoration: none; }
+    .footer-links a:hover { color: rgba(255,255,255,.45); }
+
+    /* ──────────────────────────────────────────
+       FLOAT WA
+    ────────────────────────────────────────── */
+    .wa-float {
+      position: fixed;
+      bottom: var(--s24);
+      right: var(--s24);
+      z-index: 200;
+      width: 52px; height: 52px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.35);
+      text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .wa-float:hover { transform: scale(1.06); box-shadow: 0 6px 28px rgba(37,211,102,.45); }
+    .wa-float svg { width: 26px; height: 26px; color: #fff; }
+
+    /* ──────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero-body,
+      .prob-grid,
+      .serv-header,
+      .faq-layout,
+      .planes-grid { grid-template-columns: 1fr; }
+      .pq-grid { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+      .timeline::before { display: none; }
+      .gar-grid { grid-template-columns: 1fr; }
+      .hero-visual-col { display: none; }
+      .tl-step { padding-right: 0; padding-bottom: var(--s32); }
+      .cierre-actions { flex-direction: column; }
+      .hero-h1 { font-size: clamp(42px, 10vw, 64px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="WeCare inicio">
+      <div class="nav-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" color="#fff"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      WeCare
+    </a>
+    <ul class="nav-links">
+      <li><a href="#precios">Planes</a></li>
+      <li><a href="#proceso">Cómo funciona</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#proceso" class="nav-cta">Obtener mi diagnóstico gratuito</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="wrap">
+
+    <!-- Titular — full width -->
+    <div class="hero-headline">
+      <p class="eyebrow eyebrow-dark">Mantenimiento WordPress · Ecuador</p>
+      <h1 class="hero-h1" id="hero-heading">
+        Tu sitio web <span class="amber">protegido,</span><br>
+        actualizado y vigilado.
+      </h1>
+    </div>
+
+    <!-- Split: CTA izquierda | mockup derecha -->
+    <div class="hero-body">
+
+      <div class="hero-cta-col">
+        <p class="hero-sub">Hackeado, caído o desactualizado: los tres problemas que más le cuestan a un negocio online. WeCare los previene por ti, cada día.</p>
+        <div class="hero-actions">
+          <a href="#proceso" class="btn btn-amber btn-lg">Obtener mi diagnóstico gratuito</a>
+          <a href="#precios" class="btn btn-ghost-white btn-md">Ver planes y precios</a>
+        </div>
+        <p class="microcopy">Sin compromiso · Resultado en minutos · 100% gratuito</p>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Monitoreo 24/7
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Backups diarios en AWS S3
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Reporte mensual incluido
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel verde (30%) + mockup -->
+      <div class="hero-visual-col" aria-hidden="true">
+        <div class="monitor-card">
+          <div class="mon-header">
+            <div class="mon-title-wrap">
+              <span class="mon-dot"></span>
+              <span class="mon-title">Monitor activo</span>
+            </div>
+            <span class="mon-domain">tuempresa.com</span>
+          </div>
+          <div class="mon-row">
+            <span class="mon-time">03:00</span>
+            <div class="mon-event">
+              <div class="mon-event-name">Backup completado</div>
+              <div class="mon-event-detail">847 MB guardados en AWS S3</div>
+            </div>
+            <span class="mon-badge badge-ok">OK</span>
+          </div>
+          <div class="mon-row">
+            <span class="mon-time">08:45</span>
+            <div class="mon-event">
+              <div class="mon-event-name">WordPress actualizado</div>
+              <div class="mon-event-detail">6.6 → 6.7, 0 errores detectados</div>
+            </div>
+            <span class="mon-badge badge-ok">OK</span>
+          </div>
+          <div class="mon-row">
+            <span class="mon-time">12 plugins</span>
+            <div class="mon-event">
+              <div class="mon-event-name">Plugins revisados</div>
+              <div class="mon-event-detail">Todos actualizados, sin vulnerabilidades</div>
+            </div>
+            <span class="mon-badge badge-ok">OK</span>
+          </div>
+          <div class="mon-row">
+            <span class="mon-time">14:32</span>
+            <div class="mon-event">
+              <div class="mon-event-name">Velocidad optimizada</div>
+              <div class="mon-event-detail">1.8s → 1.2s este mes</div>
+            </div>
+            <span class="mon-badge badge-ok">OK</span>
+          </div>
+          <div class="mon-row">
+            <span class="mon-time">Ahora</span>
+            <div class="mon-event">
+              <div class="mon-event-name">Uptime: 100%</div>
+              <div class="mon-event-detail">43,200 minutos monitoreados este mes</div>
+            </div>
+            <span class="mon-badge badge-live">En vivo</span>
+          </div>
+          <div class="mon-footer">
+            <span class="mon-next">Próximo reporte: <strong>1 de junio</strong></span>
+            <span class="mon-scan">Escaneando en 4 min</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Tech strip -->
+<div id="tech-strip" role="presentation">
+  <div class="wrap">
+    <div class="tech-strip-inner">
+      <span class="ts-label">Construido con</span>
+      <span class="ts-sep" aria-hidden="true"></span>
+      <span class="ts-name">WordPress</span>
+      <span class="ts-sep" aria-hidden="true"></span>
+      <span class="ts-name">Amazon AWS</span>
+      <span class="ts-sep" aria-hidden="true"></span>
+      <span class="ts-name">Cloudflare</span>
+      <span class="ts-sep" aria-hidden="true"></span>
+      <span class="ts-name">Google Analytics</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2. PARA QUIÉN -->
+<section id="para-quien" aria-labelledby="pq-heading">
+  <div class="wrap">
+    <div class="pq-header">
+      <p class="eyebrow eyebrow-light">Para quién es</p>
+      <h2 class="h-xl" id="pq-heading">WeCare es para ti si tu web importa de verdad</h2>
+      <p>No todos los negocios necesitan lo mismo. Esto es para los que no pueden permitirse que su sitio falle.</p>
+    </div>
+    <div class="pq-grid">
+      <div class="pq-col pq-col-yes">
+        <div class="pq-col-label">Es para ti si…</div>
+        <ul class="pq-list" role="list">
+          <li class="pq-item pq-yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Tienes un negocio activo y tu sitio WordPress genera leads, ventas o credibilidad
+          </li>
+          <li class="pq-item pq-yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            No tienes equipo técnico interno que se encargue del mantenimiento
+          </li>
+          <li class="pq-item pq-yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Ya tuviste (o te da miedo tener) un hackeo, caída o lentitud grave
+          </li>
+          <li class="pq-item pq-yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Quieres saber que alguien está mirando tu sitio, incluso cuando tú no puedes
+          </li>
+          <li class="pq-item pq-yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Prefieres un precio fijo mensual a una factura de emergencia inesperada
+          </li>
+        </ul>
+      </div>
+      <div class="pq-col pq-col-no">
+        <div class="pq-col-label">Probablemente no es para ti si…</div>
+        <ul class="pq-list pq-no" role="list">
+          <li class="pq-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Tu sitio es un proyecto personal sin impacto en tu negocio
+          </li>
+          <li class="pq-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Tienes un equipo técnico interno que ya hace este trabajo
+          </li>
+          <li class="pq-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Tu negocio no depende de que el sitio esté en línea
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="pq-callout">Si tu sitio es un activo que no puede fallar, estás en el lugar correcto.</p>
+  </div>
+</section>
+
+<!-- 3. EL PROBLEMA -->
+<section id="problema" aria-labelledby="prob-heading">
+  <div class="wrap">
+    <div class="prob-grid">
+      <div>
+        <p class="eyebrow eyebrow-dark">El problema</p>
+        <h2 class="d-l prob-h" id="prob-heading">Tu sitio parece estar bien. Hasta que deja de estarlo.</h2>
+        <ul class="prob-list" role="list">
+          <li class="prob-item">
+            <span class="prob-num">01</span>
+            <div>
+              <div class="prob-title">Meses sin actualizarse</div>
+              <p class="prob-body">Cada día sin actualizar es una puerta abierta para los hackers. Sin que nadie lo note hasta que el daño ya está hecho.</p>
+            </div>
+          </li>
+          <li class="prob-item">
+            <span class="prob-num">02</span>
+            <div>
+              <div class="prob-title">Sin tiempo ni equipo técnico</div>
+              <p class="prob-body">Delegarle el mantenimiento a alguien de confianza no es fácil de encontrar ni de validar.</p>
+            </div>
+          </li>
+          <li class="prob-item">
+            <span class="prob-num">03</span>
+            <div>
+              <div class="prob-title">Si se cae a las 2 AM, nadie te avisa</div>
+              <p class="prob-body">Te enteras cuando un cliente te escribe molesto al día siguiente. El daño ya está hecho.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="prob-stat-card" aria-label="Estadística de costo de hackeo">
+        <div class="stat-label">Costo promedio de recuperación</div>
+        <div class="stat-number">$1,500</div>
+        <p class="stat-sub">Reparación de emergencia, datos perdidos sin backup, días fuera de línea, clientes que no vuelven.</p>
+        <div class="stat-divider"></div>
+        <p class="stat-vs">vs. <strong>$39/mes</strong> de mantenimiento preventivo con WeCare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EL SERVICIO -->
+<section id="servicio" aria-labelledby="serv-heading">
+  <div class="wrap">
+    <div class="serv-header">
+      <div>
+        <p class="eyebrow eyebrow-light">El servicio</p>
+        <h2 class="d-l" id="serv-heading">Mantenimiento WordPress que trabaja mientras tú trabajas</h2>
+      </div>
+      <p>Nos encargamos de todo lo técnico. Tú solo recibes el reporte.</p>
+    </div>
+    <div class="serv-list" role="list">
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">01</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Monitoreo cada 5 minutos, 24/7</div>
+          <span class="serv-tag">Tiempo real</span>
+        </div>
+        <p class="serv-desc">Si algo falla en tu sitio, lo sabemos antes que tú. Tiempo de respuesta garantizado, siempre.</p>
+      </div>
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">02</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Backups diarios en la nube</div>
+          <span class="serv-tag">AWS S3</span>
+        </div>
+        <p class="serv-desc">Tu sitio guardado en AWS cada día. Si algo sale mal, lo restauramos sin perder nada.</p>
+      </div>
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">03</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Seguridad antes de que sea un problema</div>
+          <span class="serv-tag">Preventivo</span>
+        </div>
+        <p class="serv-desc">Actualizamos plugins, temas y WordPress antes de que una vulnerabilidad sea un riesgo real.</p>
+      </div>
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">04</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Reporte mensual el día 5</div>
+          <span class="serv-tag">Sin tecnicismos</span>
+        </div>
+        <p class="serv-desc">Un informe claro de todo lo que hicimos en tu sitio. Sin tecnicismos. Sin sorpresas.</p>
+      </div>
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">05</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Velocidad optimizada</div>
+          <span class="serv-tag">Performance</span>
+        </div>
+        <p class="serv-desc">Un sitio rápido vende más y posiciona mejor en Google. Lo medimos cada mes.</p>
+      </div>
+      <div class="serv-row" role="listitem">
+        <span class="serv-n">06</span>
+        <div class="serv-name-wrap">
+          <div class="serv-name">Soporte técnico incluido</div>
+          <span class="serv-tag">Respuesta garantizada</span>
+        </div>
+        <p class="serv-desc">¿Algo no se ve bien? Escríbenos. Tiempo de respuesta máximo: 24 horas hábiles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CÓMO FUNCIONA -->
+<section id="proceso" aria-labelledby="proc-heading">
+  <div class="wrap">
+    <div class="proceso-header">
+      <p class="eyebrow eyebrow-dark">El proceso</p>
+      <h2 class="d-l" id="proc-heading">Empezar es simple. En 3 pasos.</h2>
+      <p>Sin contratos complicados, sin reuniones técnicas interminables.</p>
+    </div>
+    <div class="timeline" role="list">
+      <div class="tl-step" role="listitem">
+        <div class="tl-num-wrap">
+          <div class="tl-num" aria-hidden="true">1</div>
+        </div>
+        <div class="tl-step-title">Diagnostica</div>
+        <p class="tl-step-body">Solicita el análisis gratuito. En minutos sabes cómo está tu web: seguridad, velocidad y nivel de riesgo.</p>
+        <span class="tl-step-detail">Sin compromiso · Resultado en minutos</span>
+      </div>
+      <div class="tl-step" role="listitem">
+        <div class="tl-num-wrap">
+          <div class="tl-num" aria-hidden="true">2</div>
+        </div>
+        <div class="tl-step-title">Elige tu plan</div>
+        <p class="tl-step-body">Te recomendamos el plan que mejor se ajusta al diagnóstico. Sin presiones. Decides tú.</p>
+        <span class="tl-step-detail">Planes desde $39/mes</span>
+      </div>
+      <div class="tl-step" role="listitem">
+        <div class="tl-num-wrap">
+          <div class="tl-num" aria-hidden="true">3</div>
+        </div>
+        <div class="tl-step-title">Descansa</div>
+        <p class="tl-step-body">Nos encargamos de todo. Recibes tu reporte de bienvenida y luego el mensual cada día 5.</p>
+        <span class="tl-step-detail">Setup completo en 1–3 días hábiles</span>
+      </div>
+    </div>
+    <div class="proceso-cta-row">
+      <a href="#" class="btn btn-amber btn-lg">Obtener mi diagnóstico gratuito</a>
+      <p>Gratis · Sin compromiso · Resultado en minutos</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRECIOS -->
+<section id="precios" aria-labelledby="precios-heading">
+  <div class="wrap">
+    <div class="precios-header">
+      <p class="eyebrow eyebrow-light">Planes</p>
+      <h2 class="d-l" id="precios-heading">Un precio fijo. Sin sorpresas.</h2>
+      <p>El setup fee se define tras el diagnóstico gratuito, según la configuración actual de tu sitio.</p>
+    </div>
+    <div class="planes-grid" role="list">
+      <!-- Básico -->
+      <div class="plan-card" role="listitem">
+        <div class="plan-top">
+          <div class="plan-name">Básico</div>
+          <p class="plan-desc">Para sitios simples que necesitan lo esencial: monitoreo, backups y actualizaciones.</p>
+        </div>
+        <div class="plan-price-wrap">
+          <span class="plan-price">$39</span><span class="plan-period">/mes</span>
+          <p class="plan-anual">Anual: paga 10 meses, recibe 12</p>
+        </div>
+        <div class="plan-features">
+          <ul class="feature-list" role="list">
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Monitoreo uptime cada 5 min
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Backup semanal en AWS S3
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Actualizaciones mensuales
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Reporte mensual
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Soporte por email
+            </li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a href="#proceso" class="plan-cta-btn">Empezar con Básico</a>
+          <p class="plan-cta-note">Diagnóstico gratuito primero</p>
+        </div>
+      </div>
+
+      <!-- Profesional — destacado -->
+      <div class="plan-card featured" role="listitem">
+        <div class="plan-top">
+          <div class="plan-badge">Más elegido</div>
+          <div class="plan-name">Profesional</div>
+          <p class="plan-desc">Para negocios que dependen de su sitio. Backups diarios, velocidad y soporte prioritario.</p>
+        </div>
+        <div class="plan-price-wrap">
+          <span class="plan-price">$69</span><span class="plan-period">/mes</span>
+          <p class="plan-anual">Anual: paga 10 meses, recibe 12</p>
+        </div>
+        <div class="plan-features">
+          <ul class="feature-list" role="list">
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Todo lo del plan Básico
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Backup <strong>diario</strong> en AWS S3
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Actualizaciones <strong>semanales</strong>
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Optimización de velocidad
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Soporte prioritario (24 h)
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Análisis de seguridad mensual
+            </li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a href="#proceso" class="plan-cta-btn">Empezar con Profesional</a>
+          <p class="plan-cta-note">Diagnóstico gratuito primero</p>
+        </div>
+      </div>
+
+      <!-- Empresa -->
+      <div class="plan-card" role="listitem">
+        <div class="plan-top">
+          <div class="plan-name">Empresa</div>
+          <p class="plan-desc">Para múltiples sitios o negocios con requisitos más exigentes de disponibilidad y respuesta.</p>
+        </div>
+        <div class="plan-price-wrap">
+          <span class="plan-price">$119</span><span class="plan-period">/mes</span>
+          <p class="plan-anual">Anual: paga 10 meses, recibe 12</p>
+        </div>
+        <div class="plan-features">
+          <ul class="feature-list" role="list">
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Todo lo del plan Profesional
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Hasta 3 sitios incluidos
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Soporte por WhatsApp (respuesta 4 h)
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Reunión mensual de revisión
+            </li>
+            <li class="feature-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              1 hora de cambios/mes incluida
+            </li>
+          </ul>
+        </div>
+        <div class="plan-cta">
+          <a href="#proceso" class="plan-cta-btn">Empezar con Empresa</a>
+          <p class="plan-cta-note">Diagnóstico gratuito primero</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="precios-notas" role="note">
+      <span class="nota-item">1 sitio por plan</span>
+      <span class="nota-item">No incluye edición de contenido</span>
+      <span class="nota-item">El servicio inicia cuando recibimos los accesos</span>
+      <span class="nota-item">Plan anual: reembolso proporcional si cancelas</span>
+      <span class="nota-item">Setup fee se define tras el diagnóstico</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7. GARANTÍAS -->
+<section id="garantias" aria-labelledby="gar-heading">
+  <div class="wrap">
+    <div class="gar-header">
+      <p class="eyebrow eyebrow-dark">Confianza</p>
+      <h2 class="d-l gar-title" id="gar-heading">Lo que protege WeCare,<br>protege de verdad</h2>
+      <p class="gar-sub">No son promesas de marketing. Son compromisos escritos en tu contrato.</p>
+    </div>
+    <div class="gar-grid" role="list">
+      <div class="gar-item" role="listitem">
+        <div class="gar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="gar-content">
+          <div class="gar-name">Si tu sitio se cae, te avisamos antes que tus clientes</div>
+          <p class="gar-body">Monitoreo cada 5 minutos. Alerta inmediata. No te enteras por un cliente molesto.</p>
+        </div>
+      </div>
+      <div class="gar-item" role="listitem">
+        <div class="gar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="gar-content">
+          <div class="gar-name">Backups diarios: si algo sale mal, tu sitio vuelve como si nada</div>
+          <p class="gar-body">Respaldo en AWS S3 cada 24 horas. Restauración completa en horas, no en días.</p>
+        </div>
+      </div>
+      <div class="gar-item" role="listitem">
+        <div class="gar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="gar-content">
+          <div class="gar-name">Reporte el día 5 de cada mes, sin excusas</div>
+          <p class="gar-body">Un informe claro de todo lo que hicimos. En lenguaje de personas, no de técnicos.</p>
+        </div>
+      </div>
+      <div class="gar-item" role="listitem">
+        <div class="gar-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="gar-content">
+          <div class="gar-name">Precio fijo. Sin sorpresas en tu factura</div>
+          <p class="gar-body">Lo que contratas es lo que pagas. Nunca un cobro extra sin consultarte primero.</p>
+        </div>
+      </div>
+    </div>
+    <div class="gar-tech-row">
+      <span class="gar-tech-label">Respaldado por</span>
+      <span class="gar-tech-badge">Amazon AWS</span>
+      <span class="gar-tech-badge">Cloudflare</span>
+      <span class="gar-tech-badge">Google Analytics</span>
+      <span class="gar-tech-badge">WordPress Core</span>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="faq-sidebar">
+        <h2 class="h-xl faq-sidebar-title" id="faq-heading">Las dudas más comunes, respondidas.</h2>
+        <p class="faq-sidebar-sub">Si no encuentras lo que buscas, escríbenos directamente. Respondemos en el día.</p>
+        <a href="https://wa.me/593000000000" class="faq-wa" aria-label="Contactar por WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          Escribir por WhatsApp
+        </a>
+      </div>
+      <div class="faq-list" role="list">
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Necesito dar accesos a mi sitio desde el primer día?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">No. El diagnóstico gratuito no requiere accesos. Solo los pedimos cuando decides contratar un plan y estás listo para empezar.</p>
+        </details>
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Qué pasa si quiero cancelar?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">Puedes cancelar en cualquier momento. Sin penalidad, sin contratos de permanencia. Si pagaste anual, te devolvemos el proporcional de los meses que no usaste.</p>
+        </details>
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Qué incluye el setup?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">La configuración inicial: instalamos herramientas de monitoreo, configuramos los backups automáticos en AWS, hacemos la primera limpieza de seguridad y te mandamos el reporte de bienvenida. El costo varía según el estado actual de tu sitio ($80–$150).</p>
+        </details>
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Hacen edición de contenido o diseño?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">El mantenimiento no incluye edición de contenido ni cambios de diseño. El plan Empresa incluye 1 hora mensual de cambios menores. Para proyectos de mayor alcance, coordinamos por separado.</p>
+        </details>
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Cuánto tarda el setup inicial?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">Entre 1 y 3 días hábiles desde que recibimos los accesos. Recibirás un email de bienvenida confirmando que todo está activo.</p>
+        </details>
+        <details class="faq-item" role="listitem">
+          <summary class="faq-q">
+            ¿Para cuántos sitios aplica el plan?
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <p class="faq-a">Básico y Profesional cubren 1 sitio. El plan Empresa incluye hasta 3 sitios. Para más sitios, conversamos un precio a medida.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CIERRE -->
+<section id="cierre" aria-labelledby="cierre-heading">
+  <div class="wrap">
+    <div class="cierre-inner">
+      <span class="cierre-promise">Si no avisamos, el mes siguiente es gratis</span>
+      <h2 class="d-l cierre-h" id="cierre-heading">Tu sitio merece alguien que lo cuide de verdad.</h2>
+      <p class="cierre-sub">Empieza con el diagnóstico gratuito. Sin compromiso, sin tarjeta, sin tecnicismos.</p>
+      <div class="cierre-actions">
+        <a href="#" class="btn btn-amber btn-lg">Obtener mi diagnóstico gratuito</a>
+        <a href="#precios" class="btn btn-ghost-white btn-lg">Ver planes</a>
+      </div>
+      <p class="microcopy">Sin compromiso · Resultado en minutos · 100% gratuito</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2025 WeCare. Mantenimiento WordPress para negocios en Ecuador.</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacidad</a></li>
+        <li><a href="#">Términos</a></li>
+        <li><a href="mailto:hola@wecare.ec">hola@wecare.ec</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/593000000000" class="wa-float" aria-label="Contactar por WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // FAQ accordion — sin JS extra, usa <details> nativo
+  // Scroll suave + animación mínima en FAQ
+  document.querySelectorAll('details.faq-item').forEach(detail => {
+    detail.addEventListener('toggle', () => {
+      if (detail.open) {
+        document.querySelectorAll('details.faq-item').forEach(other => {
+          if (other !== detail && other.open) other.removeAttribute('open');
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>

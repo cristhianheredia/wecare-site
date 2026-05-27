@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeCare — Design System v0.3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,200;1,300;1,400;1,500;1,600;1,700;1,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary-100: #9cd5b8;
+      --primary-200: #6bc094;
+      --primary-300: #44a071;
+      --primary-400: #2f6e4e;
+      --primary-500: #1a3d2b;
+      --secondary-100: #efd3b5;
+      --secondary-200: #dea76b;
+      --secondary-300: #c47b2b;
+      --secondary-400: #986021;
+      --secondary-500: #6c4418;
+      --comp-100: #a9c0d5;
+      --comp-200: #7ea0bf;
+      --comp-300: #5381a9;
+      --comp-400: #3e607e;
+      --comp-500: #233748;
+      --neutral-100: #ffffff;
+      --neutral-200: #e8e8e8;
+      --neutral-300: #d2d2d2;
+      --neutral-400: #bbbbbb;
+      --neutral-500: #a4a4a4;
+      --neutral-600: #8e8e8e;
+      --neutral-700: #777777;
+      --neutral-800: #606060;
+      --neutral-900: #4a4a4a;
+      --neutral-1000: #333333;
+      --font-display: 'Atkinson Hyperlegible Next', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #f5f5f5;
+      color: var(--neutral-1000);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .page { max-width: 1100px; margin: 0 auto; padding: 64px 32px; }
+
+    /* Header */
+    .ds-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--neutral-300);
+      margin-bottom: 64px;
+    }
+    .ds-header-brand { display: flex; align-items: center; gap: 16px; }
+    .ds-logo {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--primary-400);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 18px;
+    }
+    .ds-header h1 {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 24px; color: var(--primary-500); letter-spacing: -0.5px;
+    }
+    .ds-header h1 span { color: var(--neutral-500); font-weight: 400; }
+    .ds-meta { text-align: right; font-size: 12px; color: var(--neutral-600); line-height: 1.8; }
+    .ds-badge {
+      display: inline-block; background: var(--primary-100); color: var(--primary-500);
+      padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.5px; margin-bottom: 4px;
+    }
+
+    /* Section */
+    .section { margin-bottom: 72px; }
+    .section-label {
+      font-family: var(--font-body); font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--neutral-500);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 28px; color: var(--neutral-1000); margin-bottom: 8px; letter-spacing: -0.5px;
+    }
+    .section-desc { font-size: 14px; color: var(--neutral-700); margin-bottom: 40px; max-width: 600px; }
+    .divider { height: 1px; background: var(--neutral-200); margin: 48px 0; }
+
+    /* Color palettes */
+    .palette-group { margin-bottom: 40px; }
+    .palette-name {
+      font-size: 13px; font-weight: 600; color: var(--neutral-800);
+      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .palette-name span {
+      font-weight: 400; font-size: 12px; color: var(--neutral-500);
+    }
+    .palette-row { display: flex; gap: 6px; }
+    .swatch-wrap { flex: 1; min-width: 0; }
+    .swatch {
+      height: 80px; border-radius: 10px; margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: default;
+    }
+    .swatch:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .swatch-scale { font-size: 11px; font-weight: 700; color: var(--neutral-800); }
+    .swatch-hex { font-size: 11px; color: var(--neutral-500); font-family: 'SF Mono', monospace; }
+    .swatch-alpha {
+      height: 80px; border-radius: 10px; margin-bottom: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background-image: repeating-conic-gradient(#d0d0d0 0% 25%, #fff 0% 50%);
+      background-size: 14px 14px;
+      overflow: hidden; position: relative;
+    }
+    .swatch-alpha-overlay {
+      position: absolute; inset: 0; border-radius: 10px;
+    }
+
+    /* Semantic tokens */
+    .semantic-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px; margin-top: 8px;
+    }
+    .semantic-chip {
+      background: #fff; border: 1px solid var(--neutral-200);
+      border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .semantic-dot {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .semantic-info { min-width: 0; }
+    .semantic-token { font-size: 10px; font-weight: 600; color: var(--neutral-600); font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .semantic-hex { font-size: 11px; color: var(--neutral-800); font-family: monospace; }
+
+    /* Typography */
+    .type-section { margin-bottom: 40px; }
+    .type-family-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--neutral-500); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .type-family-label::after { content: ''; flex: 1; height: 1px; background: var(--neutral-200); }
+    .type-row {
+      background: #fff; border: 1px solid var(--neutral-200); border-radius: 14px;
+      padding: 20px 24px; margin-bottom: 8px;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+      transition: box-shadow 0.15s ease;
+    }
+    .type-row:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .type-sample { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .type-meta { text-align: right; flex-shrink: 0; }
+    .type-token { font-size: 10px; font-family: monospace; color: var(--primary-400); font-weight: 600; }
+    .type-specs { font-size: 11px; color: var(--neutral-500); margin-top: 2px; }
+
+    /* Spacing */
+    .spacing-grid { display: flex; flex-direction: column; gap: 8px; }
+    .spacing-row {
+      background: #fff; border: 1px solid var(--neutral-200); border-radius: 12px;
+      padding: 14px 20px; display: flex; align-items: center; gap: 20px;
+    }
+    .spacing-bar-wrap { flex: 1; }
+    .spacing-bar {
+      height: 8px; border-radius: 4px; background: var(--primary-200);
+    }
+    .spacing-info { display: flex; gap: 24px; flex-shrink: 0; text-align: right; }
+    .spacing-token { font-size: 11px; font-family: monospace; color: var(--primary-400); font-weight: 600; }
+    .spacing-val { font-size: 12px; color: var(--neutral-700); }
+    .spacing-use { font-size: 11px; color: var(--neutral-500); }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-100); border-left: 3px solid var(--primary-400);
+      border-radius: 0 10px 10px 0; padding: 12px 16px;
+      font-size: 13px; color: var(--primary-500); margin-top: 16px;
+    }
+    .callout.warning {
+      background: #fff8ee; border-left-color: var(--secondary-300);
+      color: var(--secondary-500);
+    }
+
+    /* Status chips */
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    }
+    .chip.done { background: var(--primary-100); color: var(--primary-500); }
+    .chip.pending { background: #fff3e0; color: #b45309; }
+    .chip.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+    .chip.done .dot { background: var(--primary-400); }
+    .chip.pending .dot { background: #f59e0b; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="ds-header">
+    <div class="ds-header-brand">
+      <div class="ds-logo">W</div>
+      <h1>We.Care <span>/ Design System</span></h1>
+    </div>
+    <div class="ds-meta">
+      <div class="ds-badge">v0.3</div><br>
+      Actualizado 14 mayo 2026<br>
+      Typeface: Geis
+    </div>
+  </header>
+
+  <!-- ── COLORES ── -->
+  <section class="section">
+    <div class="section-label">01 — Tokens</div>
+    <h2 class="section-title">Color</h2>
+    <p class="section-desc">4 paletas con escala 100–500 + token de transparencia (10 = 10% opacity). El verde primario es el color de marca; el ámbar actúa como acento de conversión.</p>
+
+    <!-- Primario -->
+    <div class="palette-group">
+      <div class="palette-name">Primario — Verde mint → bosque <span>brand color</span></div>
+      <div class="palette-row">
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#9cd5b8"></div>
+          <div class="swatch-scale">100</div>
+          <div class="swatch-hex">#9cd5b8</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#6bc094"></div>
+          <div class="swatch-scale">200</div>
+          <div class="swatch-hex">#6bc094</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#44a071"></div>
+          <div class="swatch-scale">300</div>
+          <div class="swatch-hex">#44a071</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#2f6e4e; position:relative;">
+            <span style="position:absolute;bottom:8px;left:10px;font-size:10px;color:#fff;font-weight:700;font-family:monospace;opacity:0.9;">CTA</span>
+          </div>
+          <div class="swatch-scale">400</div>
+          <div class="swatch-hex">#2f6e4e</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#1a3d2b"></div>
+          <div class="swatch-scale">500</div>
+          <div class="swatch-hex">#1a3d2b</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch-alpha"><div class="swatch-alpha-overlay" style="background:rgba(26,61,43,0.10)"></div></div>
+          <div class="swatch-scale">10</div>
+          <div class="swatch-hex">@10%</div>
+        </div>
+      </div>
+      <div class="callout">El botón CTA usa <strong>primary.400</strong> — pasa WCAG AA sobre blanco. El 500 es para texto en navbar y headers.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Secundario -->
+    <div class="palette-group">
+      <div class="palette-name">Secundario — Crema → marrón ámbar <span>acento de conversión</span></div>
+      <div class="palette-row">
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#efd3b5"></div>
+          <div class="swatch-scale">100</div>
+          <div class="swatch-hex">#efd3b5</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#dea76b"></div>
+          <div class="swatch-scale">200</div>
+          <div class="swatch-hex">#dea76b</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#c47b2b; position:relative;">
+            <span style="position:absolute;bottom:8px;left:10px;font-size:10px;color:#fff;font-weight:700;font-family:monospace;opacity:0.9;">base</span>
+          </div>
+          <div class="swatch-scale">300</div>
+          <div class="swatch-hex">#c47b2b</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#986021"></div>
+          <div class="swatch-scale">400</div>
+          <div class="swatch-hex">#986021</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#6c4418"></div>
+          <div class="swatch-scale">500</div>
+          <div class="swatch-hex">#6c4418</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch-alpha"><div class="swatch-alpha-overlay" style="background:rgba(196,123,43,0.10)"></div></div>
+          <div class="swatch-scale">10</div>
+          <div class="swatch-hex">@10%</div>
+        </div>
+      </div>
+      <div class="callout warning">Salto visual fuerte entre el 100 (crema) y 200 (ámbar dorado). Usar con moderación — no juntar ambos en contextos de datos.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Complementario -->
+    <div class="palette-group">
+      <div class="palette-name">Complementario — Azul acero → navy <span>confianza técnica</span></div>
+      <div class="palette-row">
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#a9c0d5"></div>
+          <div class="swatch-scale">100</div>
+          <div class="swatch-hex">#a9c0d5</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#7ea0bf"></div>
+          <div class="swatch-scale">200</div>
+          <div class="swatch-hex">#7ea0bf</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#5381a9"></div>
+          <div class="swatch-scale">300</div>
+          <div class="swatch-hex">#5381a9</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#3e607e; position:relative;">
+            <span style="position:absolute;bottom:8px;left:10px;font-size:10px;color:#fff;font-weight:700;font-family:monospace;opacity:0.9;">base</span>
+          </div>
+          <div class="swatch-scale">400</div>
+          <div class="swatch-hex">#3e607e</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#233748"></div>
+          <div class="swatch-scale">500</div>
+          <div class="swatch-hex">#233748</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch-alpha"><div class="swatch-alpha-overlay" style="background:rgba(62,96,126,0.10)"></div></div>
+          <div class="swatch-scale">10</div>
+          <div class="swatch-hex">@10%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Neutral -->
+    <div class="palette-group">
+      <div class="palette-name">Neutral — Blanco → gris carbón <span>texto, bordes, fondos</span></div>
+      <div class="palette-row">
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#ffffff; border:1px solid #e0e0e0;"></div>
+          <div class="swatch-scale">100</div>
+          <div class="swatch-hex">#ffffff</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#e8e8e8"></div>
+          <div class="swatch-scale">200</div>
+          <div class="swatch-hex">#e8e8e8</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#d2d2d2"></div>
+          <div class="swatch-scale">300</div>
+          <div class="swatch-hex">#d2d2d2</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#bbbbbb"></div>
+          <div class="swatch-scale">400</div>
+          <div class="swatch-hex">#bbbbbb</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#a4a4a4"></div>
+          <div class="swatch-scale">500</div>
+          <div class="swatch-hex">#a4a4a4</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#8e8e8e"></div>
+          <div class="swatch-scale">600</div>
+          <div class="swatch-hex">#8e8e8e</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#777777"></div>
+          <div class="swatch-scale">700</div>
+          <div class="swatch-hex">#777777</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#606060"></div>
+          <div class="swatch-scale">800</div>
+          <div class="swatch-hex">#606060</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#4a4a4a; position:relative;">
+            <span style="position:absolute;bottom:8px;left:10px;font-size:10px;color:#fff;font-weight:700;font-family:monospace;opacity:0.9;">AA✓</span>
+          </div>
+          <div class="swatch-scale">900</div>
+          <div class="swatch-hex">#4a4a4a</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch" style="background:#333333"></div>
+          <div class="swatch-scale">1000</div>
+          <div class="swatch-hex">#333333</div>
+        </div>
+        <div class="swatch-wrap">
+          <div class="swatch-alpha"><div class="swatch-alpha-overlay" style="background:rgba(51,51,51,0.10)"></div></div>
+          <div class="swatch-scale">10</div>
+          <div class="swatch-hex">@10%</div>
+        </div>
+      </div>
+      <div class="callout">Texto corporal: mínimo <strong>neutral.900</strong> sobre blanco. neutral.600 y .700 solo para texto decorativo o ≥18px.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Tokens semánticos -->
+    <div class="palette-group">
+      <div class="palette-name">Tokens semánticos <span>mapeo recomendado</span></div>
+      <div class="semantic-grid">
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#ffffff;border:1px solid #ddd"></div><div class="semantic-info"><div class="semantic-token">color.bg.base</div><div class="semantic-hex">#ffffff</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#e8e8e8"></div><div class="semantic-info"><div class="semantic-token">color.bg.subtle</div><div class="semantic-hex">#e8e8e8</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#333333"></div><div class="semantic-info"><div class="semantic-token">color.text.primary</div><div class="semantic-hex">#333333</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#4a4a4a"></div><div class="semantic-info"><div class="semantic-token">color.text.secondary</div><div class="semantic-hex">#4a4a4a</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#777777"></div><div class="semantic-info"><div class="semantic-token">color.text.muted</div><div class="semantic-hex">#777777</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#d2d2d2"></div><div class="semantic-info"><div class="semantic-token">color.border.default</div><div class="semantic-hex">#d2d2d2</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#bbbbbb"></div><div class="semantic-info"><div class="semantic-token">color.border.strong</div><div class="semantic-hex">#bbbbbb</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#2f6e4e"></div><div class="semantic-info"><div class="semantic-token">color.action.primary</div><div class="semantic-hex">#2f6e4e</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#1a3d2b"></div><div class="semantic-info"><div class="semantic-token">color.action.primary.hover</div><div class="semantic-hex">#1a3d2b</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#9cd5b8"></div><div class="semantic-info"><div class="semantic-token">color.action.primary.subtle</div><div class="semantic-hex">#9cd5b8</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#c47b2b"></div><div class="semantic-info"><div class="semantic-token">color.action.secondary</div><div class="semantic-hex">#c47b2b</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#3e607e"></div><div class="semantic-info"><div class="semantic-token">color.info</div><div class="semantic-hex">#3e607e</div></div></div>
+        <div class="semantic-chip"><div class="semantic-dot" style="background:#a9c0d5"></div><div class="semantic-info"><div class="semantic-token">color.info.subtle</div><div class="semantic-hex">#a9c0d5</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TIPOGRAFÍA ── -->
+  <section class="section">
+    <div class="section-label">02 — Tokens</div>
+    <h2 class="section-title">Tipografía</h2>
+    <p class="section-desc">Dos familias: <strong>Atkinson Hyperlegible Next</strong> para Display y Headings, <strong>DM Sans</strong> para Body y Buttons.</p>
+
+    <!-- Display -->
+    <div class="type-section">
+      <div class="type-family-label">Atkinson Hyperlegible Next — Display</div>
+
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:600;font-size:64px;line-height:74px;color:var(--neutral-1000);">Display XL</div>
+        <div class="type-meta">
+          <div class="type-token">text.display.xl</div>
+          <div class="type-specs">64px · SemiBold · LH 74px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:600;font-size:48px;line-height:56px;color:var(--neutral-1000);">Display L</div>
+        <div class="type-meta">
+          <div class="type-token">text.display.l</div>
+          <div class="type-specs">48px · SemiBold · LH 56px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:400;font-size:40px;line-height:48px;color:var(--neutral-1000);">Display M</div>
+        <div class="type-meta">
+          <div class="type-token">text.display.m</div>
+          <div class="type-specs">40px · Regular · LH 48px · LS 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Headings -->
+    <div class="type-section">
+      <div class="type-family-label">Atkinson Hyperlegible Next — Headings</div>
+
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:700;font-size:36px;line-height:48px;text-transform:uppercase;color:var(--neutral-1000);">Heading XL</div>
+        <div class="type-meta">
+          <div class="type-token">text.heading.xl</div>
+          <div class="type-specs">36px · Bold · LH 48px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:500;font-size:30px;line-height:38px;color:var(--neutral-1000);">Heading L</div>
+        <div class="type-meta">
+          <div class="type-token">text.heading.l</div>
+          <div class="type-specs">30px · Medium · LH 38px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:400;font-size:24px;line-height:32px;text-transform:uppercase;letter-spacing:0.5px;color:var(--neutral-1000);">HEADING M</div>
+        <div class="type-meta">
+          <div class="type-token">text.heading.m</div>
+          <div class="type-specs">24px · Regular · LH 32px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:400;font-size:20px;line-height:28px;color:var(--neutral-1000);">Heading S</div>
+        <div class="type-meta">
+          <div class="type-token">text.heading.s</div>
+          <div class="type-specs">20px · Regular · LH 28px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-display);font-weight:400;font-size:16px;line-height:24px;color:var(--neutral-1000);">Heading XS</div>
+        <div class="type-meta">
+          <div class="type-token">text.heading.xs</div>
+          <div class="type-specs">16px · Regular · LH 24px · LS 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="type-section">
+      <div class="type-family-label">DM Sans — Body</div>
+
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-body);font-weight:400;font-size:18px;line-height:28px;color:var(--neutral-900);">Ajudamos dueños de negocios a mantener su sitio WordPress seguro y siempre activo.</div>
+        <div class="type-meta">
+          <div class="type-token">text.body.1</div>
+          <div class="type-specs">18px · Regular · LH 28px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-body);font-weight:400;font-size:16px;line-height:24px;letter-spacing:1px;color:var(--neutral-900);">Sin tecnicismos, sin perder credibilidad. Precio fijo, sin sorpresas.</div>
+        <div class="type-meta">
+          <div class="type-token">text.body.2</div>
+          <div class="type-specs">16px · Regular · LH 24px · LS 1px</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-body);font-weight:400;font-size:14px;line-height:22px;color:var(--neutral-800);">Reporte mensual claro: sabes exactamente qué pasó con tu sitio cada mes.</div>
+        <div class="type-meta">
+          <div class="type-token">text.body.3</div>
+          <div class="type-specs">14px · Regular · LH 22px · LS 0</div>
+        </div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-family:var(--font-body);font-weight:400;font-size:12px;line-height:20px;color:var(--neutral-700);">* El periodo del servicio inicia cuando se reciben los accesos, no cuando se paga.</div>
+        <div class="type-meta">
+          <div class="type-token">text.body.4</div>
+          <div class="type-specs">12px · Regular · LH 20px · LS 0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="type-section">
+      <div class="type-family-label">DM Sans — Button</div>
+
+      <div class="type-row" style="background:#f9f9f9;">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+          <button style="font-family:var(--font-body);font-size:20px;line-height:28px;letter-spacing:5px;font-weight:400;background:var(--primary-400);color:#fff;border:none;padding:14px 28px;border-radius:10px;cursor:pointer;text-transform:uppercase;">Diagnóstico XL</button>
+          <button style="font-family:var(--font-body);font-size:16px;line-height:24px;letter-spacing:5px;font-weight:400;background:var(--primary-400);color:#fff;border:none;padding:12px 24px;border-radius:10px;cursor:pointer;text-transform:uppercase;">Solicitar L</button>
+          <button style="font-family:var(--font-body);font-size:14px;line-height:21px;letter-spacing:5px;font-weight:400;background:var(--primary-400);color:#fff;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;text-transform:uppercase;">Ver planes M</button>
+          <button style="font-family:var(--font-body);font-size:12px;line-height:18px;letter-spacing:5px;font-weight:400;background:var(--primary-400);color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;text-transform:uppercase;">Saber S</button>
+        </div>
+        <div class="type-meta">
+          <div class="type-token">text.button.*</div>
+          <div class="type-specs">LS 5px en todos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SPACING ── -->
+  <section class="section">
+    <div class="section-label">03 — Tokens</div>
+    <h2 class="section-title">Spacing</h2>
+    <p class="section-desc">Sistema basado en múltiplos de 4px.</p>
+
+    <div class="spacing-grid">
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:4px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.1</div><div class="spacing-use">Micro gaps</div></div>
+          <div class="spacing-val">4px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:8px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.2</div><div class="spacing-use">Gaps internos pequeños</div></div>
+          <div class="spacing-val">8px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:12px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.3</div><div class="spacing-use">Padding compacto</div></div>
+          <div class="spacing-val">12px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:16px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.4</div><div class="spacing-use">Padding estándar</div></div>
+          <div class="spacing-val">16px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:24px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.6</div><div class="spacing-use">Separación entre elementos</div></div>
+          <div class="spacing-val">24px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:32px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.8</div><div class="spacing-use">Separación entre bloques</div></div>
+          <div class="spacing-val">32px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:48px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.12</div><div class="spacing-use">Secciones</div></div>
+          <div class="spacing-val">48px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:64px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.16</div><div class="spacing-use">Secciones grandes</div></div>
+          <div class="spacing-val">64px</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:96px"></div></div>
+        <div class="spacing-info">
+          <div><div class="spacing-token">spacing.24</div><div class="spacing-use">Secciones hero</div></div>
+          <div class="spacing-val">96px</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PENDIENTES ── -->
+  <section class="section">
+    <div class="section-label">Estado</div>
+    <h2 class="section-title">Pendientes</h2>
+    <div class="status-row">
+      <span class="chip done"><span class="dot"></span>Hex codes colores</span>
+      <span class="chip done"><span class="dot"></span>Tokens tipográficos</span>
+      <span class="chip done"><span class="dot"></span>Tokens de spacing</span>
+      <span class="chip pending"><span class="dot"></span>Border radius</span>
+      <span class="chip pending"><span class="dot"></span>Shadow tokens</span>
+      <span class="chip pending"><span class="dot"></span>Librería de íconos</span>
+      <span class="chip pending"><span class="dot"></span>Variables en Figma</span>
+      <span class="chip pending"><span class="dot"></span>Estilos de texto en Figma</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
