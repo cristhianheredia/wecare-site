@@ -1,0 +1,70 @@
+/*
+  WeCare — Design Tokens (CSS custom properties)
+  Fuente: Manual de Identidad Corporativa v1.0 (2025)
+  resources/figma-exports/Generate that code.pdf
+
+  Reemplaza la paleta anterior usada en design_v4.html (#2f6e4e, #c47b2b, etc.)
+*/
+
+:root {
+  /* Verde — confianza, crecimiento, cuidado */
+  --green-900: #0D2218; /* Footer / elementos oscuros */
+  --green-800: #163128; /* Color primario / fondos principales */
+  --green-700: #1D4535; /* Hover states / secciones */
+  --green-600: #215239; /* Elementos secundarios */
+  --green-500: #286646; /* interpolado */
+  --green-400: #2E7A52; /* Acentos / enlaces */
+  --green-300: #569C76; /* interpolado */
+  --green-200: #7DBF9A; /* Fondos claros / decorativos */
+  --green-100: #C2E8D0; /* Backgrounds / bordes sutiles */
+  --green-50:  #EEF8F2; /* Fondos muy claros */
+
+  /* Dorado — calidez y distinción */
+  --gold-700: #8A5C12; /* Textos oscuros */
+  --gold-600: #B5791A; /* Etiquetas / tags */
+  --gold-500: #C8891E; /* Acentos / indicadores */
+  --gold-400: #D4972A; /* Estrella del logo / CTAs / highlights */
+  --gold-300: #E0AA3D; /* Variantes más claras */
+  --gold-200: #ECC77A; /* interpolado */
+  --gold-100: #F7E4B8; /* Fondos suaves */
+  --gold-50:  #FDF5E6; /* Fondos muy claros / notas */
+
+  /* Neutrales */
+  --white:     #FFFFFF;
+  --off-white: #F5F4F0; /* Fondo general de página */
+  --gray-100:  #E8E6E0; /* Bordes / divisores */
+  --gray-200:  #C9C7BF; /* Bordes más definidos */
+  --gray-300:  #AAA8A0; /* interpolado */
+  --gray-400:  #8C8A82; /* Texto secundario */
+  --gray-500:  #716F69; /* interpolado */
+  --gray-600:  #565450; /* Texto principal / párrafos */
+  --gray-700:  #43423E; /* interpolado */
+  --gray-800:  #312F2C; /* interpolado */
+  --gray-900:  #1E1D1A; /* Títulos / texto muy oscuro */
+
+  /* Semánticos — success/warning son alias de marca; error es PROPUESTO (no está en el manual) */
+  --color-success: var(--green-400);
+  --color-warning: var(--gold-500);
+  --color-error:   #B24D34;
+
+  /* Tipografía — familias */
+  --font-display: 'DM Serif Display', serif; /* solo existe en weight 400 (Regular) + itálica */
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Tipografía — escala (NO viene del manual de marca, adaptada de la v0.3 anterior; validar con diseño) */
+  --text-display-xl: 400 64px/74px var(--font-display);
+  --text-display-l:  400 48px/56px var(--font-display);
+  --text-display-m:  400 40px/48px var(--font-display);
+  --text-h1: 400 36px/44px var(--font-display);
+  --text-h2: 400 30px/38px var(--font-display);
+  --text-h3: 700 24px/32px var(--font-body);
+  --text-h4: 700 20px/28px var(--font-body);
+  --text-h5: 700 16px/24px var(--font-body);
+  --text-body-lg: 400 18px/28px var(--font-body);
+  --text-body-base: 400 16px/24px var(--font-body);
+  --text-body-sm: 400 14px/22px var(--font-body);
+  --text-body-xs: 400 12px/20px var(--font-body);
+  --text-button-lg: 700 16px/24px var(--font-body);
+  --text-button-md: 700 14px/21px var(--font-body);
+  --text-button-sm: 700 12px/18px var(--font-body);
+}

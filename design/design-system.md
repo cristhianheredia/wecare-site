@@ -1,7 +1,13 @@
 # WeCare — Design System
 
+> ⚠️ **SUPERSEDIDO (2026-07-31).** Las secciones de Color y Typography de este documento (v0.3) quedaron obsoletas. La fuente de verdad actual es el **Manual de Identidad Corporativa v1.0** (`resources/figma-exports/Generate that code.pdf`), extraído a [`tokens.json`](tokens.json) y [`tokens.css`](tokens.css).
+>
+> `design_v4.html` en esta misma carpeta todavía usa la paleta vieja (`#2f6e4e` verde menta, `#c47b2b` ámbar, Atkinson Hyperlegible Next) — necesita rehacerse contra los tokens nuevos antes de usarse como referencia visual.
+>
+> Las secciones de Spacing, Border Radius y Shadow **siguen vigentes** (no están definidas en el manual nuevo, no hay conflicto).
+
 **Estado:** En construcción  
-**Versión:** 0.3  
+**Versión:** 0.3 (color/tipografía superseded — ver nota arriba)  
 **Última actualización:** 2026-05-14
 
 ---

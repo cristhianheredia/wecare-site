@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeCare — Propuesta B (Taste)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ============================================================
+   WeCare — Home · PROPUESTA B (taste-skill)
+   VARIANCE 8 · MOTION 6 · DENSITY 4
+   Tokens: tokens.css (Manual de Identidad v1.0)
+   Diferencias vs v5: sin grids de 3 cards iguales, sin centrado,
+   H1 contenido, bento asimétrico, motion perpetuo, form con estados.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --ease: cubic-bezier(.16,1,.3,1);
+  --shadow-diffuse: 0 20px 40px -15px rgba(22,49,40,.10);
+  --shadow-lift: 0 28px 56px -20px rgba(22,49,40,.18);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--off-white); color: var(--gray-600);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4 { margin: 0; color: var(--gray-900); }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+/* --- Shell -------------------------------------------------- */
+.wrap { width: min(1340px, 100% - 56px); margin-inline: auto; }
+@media (max-width: 768px) { .wrap { width: calc(100% - 32px); } }
+.sec { padding-block: clamp(72px, 8vw, 128px); }
+
+/* --- Tipografía (H1 contenido: jerarquía por peso y color) --- */
+.kicker {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--gold-600);
+}
+.kicker--onDark { color: var(--gold-400); }
+.t-hero {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(34px, 4vw, 54px); line-height: 1.08; letter-spacing: -.022em;
+}
+.t-sec {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(27px, 2.9vw, 40px); line-height: 1.14; letter-spacing: -.018em;
+}
+.t-tile { font-weight: 700; font-size: 16.5px; line-height: 1.35; letter-spacing: -.008em; color: var(--gray-900); }
+.copy { font-size: 15.5px; line-height: 1.65; max-width: 62ch; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* --- Logo --------------------------------------------------- */
+.logo { display: inline-flex; align-items: center; gap: 1px; font-weight: 700; font-size: 21px; letter-spacing: -.03em; line-height: 1; }
+.logo svg { width: .55em; height: .55em; margin-bottom: .48em; }
+.logo svg path { fill: var(--gold-400); }
+
+/* --- Botones (tactile + magnético) -------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-weight: 700; font-size: 14.5px; letter-spacing: .005em;
+  padding: 15px 25px; border-radius: 8px; border: 1px solid transparent;
+  cursor: pointer; will-change: transform;
+  transition: background-color .3s var(--ease), color .3s var(--ease),
+              border-color .3s var(--ease), transform .3s var(--ease);
+}
+.btn:active { transform: scale(.978) !important; }
+.btn--gold { background: var(--gold-400); color: var(--green-900); }
+.btn--gold:hover { background: var(--gold-300); }
+.btn--dark { background: var(--green-800); color: #fff; }
+.btn--dark:hover { background: var(--green-700); }
+.btn--line { border-color: var(--gray-200); color: var(--green-800); background: transparent; }
+.btn--line:hover { border-color: var(--green-400); color: var(--green-400); }
+.btn--lineLight { border-color: rgba(255,255,255,.24); color: #fff; }
+.btn--lineLight:hover { border-color: var(--gold-400); color: var(--gold-400); }
+
+/* --- Nav ---------------------------------------------------- */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; padding-block: 20px;
+       transition: background-color .4s var(--ease), padding .4s var(--ease); }
+.nav.stuck { background: rgba(13,34,24,.86); backdrop-filter: blur(14px);
+             box-shadow: inset 0 -1px 0 rgba(255,255,255,.08); padding-block: 13px; }
+.nav__in { display: flex; align-items: center; gap: 36px; }
+.nav__links { display: flex; gap: 28px; margin-left: auto; font-size: 14px; color: rgba(255,255,255,.66); }
+.nav__links a { position: relative; transition: color .3s var(--ease); }
+.nav__links a::after {
+  content:""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: var(--gold-400); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.nav__links a:hover { color: #fff; }
+.nav__links a:hover::after { transform: scaleX(1); }
+@media (max-width: 900px) { .nav__links { display: none; } .nav__in > .btn { margin-left: auto; } }
+
+/* --- HERO: asimétrico 1.45fr / 1fr, sin centrar --------------- */
+.hero { position: relative; background: var(--green-900); color: rgba(255,255,255,.72);
+        padding-top: clamp(140px, 14vw, 190px); overflow: hidden; }
+.hero::before {
+  content:""; position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 88% 6%, rgba(212,151,42,.13), transparent 58%);
+  pointer-events: none;
+}
+.hero__grid { position: relative; display: grid; grid-template-columns: 1.45fr 1fr;
+              gap: clamp(40px, 6vw, 96px); align-items: start; }
+@media (max-width: 1000px) { .hero__grid { grid-template-columns: 1fr; gap: 48px; } }
+.hero h1 { color: #fff; margin: 20px 0 0; max-width: 19ch; }
+.hero h1 b { font-weight: 400; color: var(--gold-400); }
+.hero__sub { margin-top: 22px; color: rgba(255,255,255,.62); max-width: 46ch; font-size: 16px; }
+
+/* CTA del hero */
+.hero__cta { margin-top: 34px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hero__cta p { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.5); max-width: 34ch; }
+
+/* Panel: ejemplo estático del diagnóstico */
+.panel {
+  background: rgba(255,255,255,.028); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: clamp(22px, 2.4vw, 30px); position: relative; overflow: hidden;
+}
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+               padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.09); }
+.panel__t { font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+            text-transform: uppercase; color: rgba(255,255,255,.44); }
+.sample { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
+          text-transform: uppercase; color: var(--gold-400);
+          border: 1px solid rgba(212,151,42,.4); border-radius: 999px; padding: 3px 9px; }
+.panel__sub { padding: 14px 0 2px; font-size: 12.5px; color: rgba(255,255,255,.4); }
+
+.chk { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
+       padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 13.5px; }
+.chk:last-of-type { border-bottom: 0; }
+.chk b { font-weight: 500; color: rgba(255,255,255,.9); }
+.chk em { font-style: normal; font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,.42); }
+.dot { width: 7px; height: 7px; border-radius: 50%; }
+.dot--ok { background: var(--green-300); }
+.dot--warn { background: var(--gold-400); }
+.dot--bad { background: var(--color-error); }
+.panel__score { display: flex; align-items: baseline; gap: 9px; margin-top: 20px;
+                padding-top: 18px; border-top: 1px solid rgba(255,255,255,.09); }
+.panel__score b { font-family: var(--font-display); font-size: 34px; line-height: 1; color: var(--gold-400); }
+.panel__score span { font-size: 12.5px; color: rgba(255,255,255,.44); }
+
+/* Métricas del hero: sin cards, separadas por línea */
+.mx { display: grid; grid-template-columns: repeat(3, auto); gap: clamp(28px, 4vw, 56px);
+      justify-content: start; margin-top: clamp(48px, 5vw, 72px);
+      padding-top: 30px; border-top: 1px solid rgba(255,255,255,.11); }
+@media (max-width: 620px) { .mx { grid-template-columns: repeat(2, auto); gap: 26px; } }
+.mx b { display: block; font-family: var(--mono); font-weight: 500;
+        font-size: clamp(22px, 2.3vw, 29px); color: #fff; letter-spacing: -.02em; }
+.mx span { display: block; margin-top: 7px; font-size: 12.5px; color: rgba(255,255,255,.44); line-height: 1.4; }
+
+/* --- Marquee cinético (trust) -------------------------------- */
+.mq { background: var(--green-800); padding-block: 17px; overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,.07); }
+.mq__t { display: flex; width: max-content; animation: slide 34s linear infinite; }
+.mq:hover .mq__t { animation-play-state: paused; }
+@keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.mq__g { display: flex; align-items: center; gap: 52px; padding-right: 52px; }
+.mq__g span { font-weight: 700; font-size: 14px; color: rgba(255,255,255,.3); white-space: nowrap; letter-spacing: -.01em; }
+.mq__g i { width: 3px; height: 3px; border-radius: 50%; background: var(--gold-400); opacity: .5; }
+
+/* --- Header de sección: asimétrico, nunca centrado ------------ */
+.sh { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: end; }
+@media (max-width: 900px) { .sh { grid-template-columns: 1fr; gap: 20px; } }
+.sh h2 { margin-top: 16px; }
+
+/* --- Para quién: 2 col asimétrica (1.25fr / 1fr) -------------- */
+.fit { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 60px); margin-top: 56px; align-items: start; }
+@media (max-width: 900px) { .fit { grid-template-columns: 1fr; } }
+.fit__h { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase;
+          color: var(--gray-400); padding-bottom: 14px; border-bottom: 1px solid var(--gray-200); }
+.fit li { display: flex; gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--gray-100);
+          font-size: 15px; line-height: 1.55; }
+.fit li svg { flex: none; width: 17px; height: 17px; margin-top: 4px; }
+.fit__yes li svg { color: var(--green-400); }
+.fit__yes li { color: var(--gray-700); }
+.fit__no li svg { color: var(--gray-300); }
+.fit__no li { color: var(--gray-400); }
+.fit__note { margin-top: 40px; padding-left: 22px; border-left: 2px solid var(--gold-400);
+             font-family: var(--font-display); font-size: clamp(19px, 2vw, 25px);
+             line-height: 1.35; color: var(--green-800); max-width: 30ch; }
+
+/* --- Problema: lista con border-t, sin cards ------------------ */
+.dark { background: var(--green-900); color: rgba(255,255,255,.66); }
+.dark h2 { color: #fff; }
+.dark .copy { color: rgba(255,255,255,.6); }
+.pains { margin-top: clamp(44px, 5vw, 64px); }
+.pain { display: grid; grid-template-columns: 64px 1fr 1.15fr; gap: clamp(20px, 3vw, 44px);
+        padding: clamp(24px, 3vw, 34px) 0; border-top: 1px solid rgba(255,255,255,.12);
+        align-items: start; transition: background-color .4s var(--ease); }
+.pain:last-child { border-bottom: 1px solid rgba(255,255,255,.12); }
+@media (max-width: 820px) { .pain { grid-template-columns: 1fr; gap: 10px; } }
+.pain__n { font-family: var(--mono); font-size: 12px; color: var(--gold-400); padding-top: 4px; }
+.pain b { color: #fff; font-size: clamp(17px, 1.6vw, 21px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+.pain p { font-size: 14.5px; line-height: 1.65; color: rgba(255,255,255,.55); }
+.cost { margin-top: clamp(44px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr;
+        gap: clamp(24px, 4vw, 56px); align-items: end; }
+@media (max-width: 820px) { .cost { grid-template-columns: 1fr; gap: 22px; } }
+.cost p:last-child { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 27px);
+                     line-height: 1.35; color: #fff; }
+
+/* --- Bento asimétrico (6 beneficios, NO 3 cards iguales) ------ */
+.bento { display: grid; gap: clamp(14px, 1.4vw, 20px); margin-top: clamp(44px, 5vw, 64px);
+         grid-template-columns: 1.45fr 1fr 1fr; }
+.bento > :nth-child(4) { grid-column: 1; }
+.bento > :nth-child(5) { grid-column: 2; }
+.bento > :nth-child(6) { grid-column: 3; }
+@media (min-width: 1001px) { .bento { grid-template-areas: "a b c" "d e f"; }
+  .bento > :nth-child(1){grid-area:a} .bento > :nth-child(2){grid-area:b} .bento > :nth-child(3){grid-area:c}
+  .bento > :nth-child(4){grid-area:d} .bento > :nth-child(5){grid-area:e} .bento > :nth-child(6){grid-area:f}
+  .bento { grid-template-columns: 1.45fr 1fr 1fr; }
+}
+@media (max-width: 1000px) { .bento { grid-template-columns: 1fr 1fr; } .bento > *{grid-area:auto !important;grid-column:auto !important} }
+@media (max-width: 640px) { .bento { grid-template-columns: 1fr; } }
+
+.tile {
+  position: relative; background: #fff; border: 1px solid var(--gray-100);
+  border-radius: 22px; padding: clamp(24px, 2.4vw, 32px); overflow: hidden;
+  box-shadow: var(--shadow-diffuse);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--green-100); }
+.tile::before { /* spotlight siguiendo el cursor */
+  content:""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx,50%) var(--my,50%), rgba(212,151,42,.09), transparent 62%);
+  transition: opacity .45s var(--ease);
+}
+.tile:hover::before { opacity: 1; }
+.tile__ico { width: 26px; height: 26px; color: var(--green-400); margin-bottom: 18px; }
+.tile p { margin-top: 9px; font-size: 14px; line-height: 1.6; color: var(--gray-500); }
+
+/* micro-animación perpetua: ticker de uptime */
+.tick { margin-top: 20px; display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+.tick i { flex: 1; background: var(--green-100); border-radius: 2px;
+          animation: pulseBar 2.6s var(--ease) infinite; transform-origin: bottom; }
+.tick i:nth-child(3n) { background: var(--green-200); }
+@keyframes pulseBar { 0%,100%{transform:scaleY(.35)} 50%{transform:scaleY(1)} }
+
+/* micro-animación perpetua: highlight del reporte */
+.doc { margin-top: 20px; display: grid; gap: 7px; }
+.doc i { height: 7px; border-radius: 3px; background: var(--gray-100); }
+.doc i:nth-child(2) { width: 78%; }
+.doc i:nth-child(3) { width: 54%; animation: hl 3.4s var(--ease) infinite; }
+@keyframes hl { 0%,72%,100%{background:var(--gray-100)} 22%,55%{background:var(--gold-200)} }
+.badge5 { position: absolute; top: 22px; right: 22px; font-family: var(--mono); font-size: 10.5px;
+          letter-spacing: .1em; background: var(--gold-50); color: var(--gold-700);
+          padding: 5px 10px; border-radius: 999px; border: 1px solid var(--gold-100); }
+
+/* --- Promesa ------------------------------------------------- */
+.vow { margin-top: clamp(48px, 5vw, 72px); background: var(--green-800); border-radius: 24px;
+       padding: clamp(38px, 5vw, 62px); display: grid; grid-template-columns: auto 1fr;
+       gap: clamp(24px, 3vw, 44px); align-items: center; }
+@media (max-width: 720px) { .vow { grid-template-columns: 1fr; gap: 20px; } }
+.vow svg { width: 34px; height: 34px; animation: spinSlow 14s linear infinite; }
+.vow svg path { fill: var(--gold-400); }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.vow q { quotes: none; font-family: var(--font-display); color: #fff;
+         font-size: clamp(21px, 2.5vw, 32px); line-height: 1.28; max-width: 24ch; display: block; }
+
+/* --- Pasos escalonados (no 3 cards) -------------------------- */
+.steps { margin-top: clamp(44px, 5vw, 64px); display: grid; gap: 2px; }
+.stp { display: grid; grid-template-columns: 90px 1fr 1.2fr; gap: clamp(20px, 3vw, 48px);
+       padding: clamp(26px, 3vw, 36px) clamp(20px, 2.5vw, 34px); align-items: start;
+       background: #fff; border: 1px solid var(--gray-100);
+       transition: transform .45s var(--ease), border-color .45s var(--ease); }
+.stp:first-child { border-radius: 18px 18px 0 0; }
+.stp:last-child  { border-radius: 0 0 18px 18px; }
+.stp:hover { border-color: var(--green-200); transform: translateX(5px); }
+@media (min-width: 901px) {
+  .stp:nth-child(2) { margin-left: 44px; }
+  .stp:nth-child(3) { margin-left: 88px; }
+  .stp:nth-child(4) { margin-left: 132px; }
+}
+@media (max-width: 900px) { .stp { grid-template-columns: 1fr; gap: 10px; } }
+.stp__n { font-family: var(--mono); font-size: 12px; color: var(--gold-600); padding-top: 5px; }
+.stp b { font-size: clamp(18px, 1.8vw, 23px); font-weight: 500; letter-spacing: -.01em; color: var(--gray-900); }
+.stp p { font-size: 14.5px; line-height: 1.65; color: var(--gray-500); }
+.steps__foot { margin-top: 34px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.steps__foot p { font-size: 13px; color: var(--gray-400); max-width: 44ch; }
+
+/* --- Precios: asimétrico, Pro elevado ------------------------ */
+.plans { display: grid; grid-template-columns: 1fr 1.22fr 1fr; gap: clamp(14px, 1.4vw, 20px);
+         margin-top: clamp(44px, 5vw, 64px); align-items: center; }
+@media (max-width: 950px) { .plans { grid-template-columns: 1fr; max-width: 460px; } }
+.pl { background: #fff; border: 1px solid var(--gray-100); border-radius: 20px;
+      padding: clamp(26px, 2.6vw, 34px); box-shadow: var(--shadow-diffuse); }
+.pl--hero { background: var(--green-800); border-color: var(--green-800);
+            padding-block: clamp(34px, 3.4vw, 46px); box-shadow: var(--shadow-lift); position: relative; }
+.pl__tag { font-family: var(--mono); font-size: 11px; letter-spacing: .13em;
+           text-transform: uppercase; color: var(--gray-400); }
+.pl--hero .pl__tag { color: var(--gold-400); }
+.pl__pin { position: absolute; top: 18px; right: 20px; font-family: var(--mono); font-size: 10px;
+           letter-spacing: .1em; text-transform: uppercase; color: var(--green-900);
+           background: var(--gold-400); padding: 4px 10px; border-radius: 999px; }
+.pl__p { display: flex; align-items: baseline; gap: 5px; margin: 14px 0 22px; }
+.pl__p b { font-family: var(--font-display); font-size: clamp(34px, 3.4vw, 46px); line-height: 1; color: var(--gray-900); }
+.pl--hero .pl__p b { color: #fff; }
+.pl__p span { font-family: var(--mono); font-size: 12.5px; color: var(--gray-400); }
+.pl--hero .pl__p span { color: rgba(255,255,255,.48); }
+.pl ul { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--gray-100); }
+.pl--hero ul { border-color: rgba(255,255,255,.14); }
+.pl li { display: flex; gap: 10px; padding: 8px 0; font-size: 13.5px; line-height: 1.45; color: var(--gray-600); }
+.pl li svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--green-400); }
+.pl--hero li { color: rgba(255,255,255,.76); }
+.pl--hero li svg { color: var(--gold-400); }
+.pl li.off { color: var(--gray-300); }
+.pl li.off svg { color: var(--gray-200); }
+.pl--hero li.off { color: rgba(255,255,255,.28); }
+
+.yr { margin-top: 34px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+      background: var(--gold-50); border: 1px solid var(--gold-100); border-radius: 14px;
+      padding: clamp(20px, 2.4vw, 26px) clamp(22px, 2.6vw, 30px); }
+@media (max-width: 720px) { .yr { grid-template-columns: 1fr; } }
+.yr b { color: var(--gray-900); font-size: 15.5px; }
+.yr p { margin-top: 5px; font-size: 13.5px; font-family: var(--mono); color: var(--gold-700); }
+.yr span { font-size: 13px; font-weight: 700; color: var(--gold-700); white-space: nowrap; }
+.fine { margin-top: 30px; display: grid; gap: 7px; max-width: 74ch; }
+.fine li { font-size: 12.5px; color: var(--gray-400); padding-left: 15px; position: relative; line-height: 1.5; }
+.fine li::before { content:""; position: absolute; left: 2px; top: 8px; width: 4px; height: 1px; background: var(--gray-300); }
+
+/* --- Compromisos (dark, 2 col) ------------------------------- */
+.vows { margin-top: clamp(44px, 5vw, 60px); display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 4vw, 60px); }
+@media (max-width: 800px) { .vows { grid-template-columns: 1fr; } }
+.vows li { display: flex; gap: 13px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.1);
+           font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.vows li svg { flex: none; width: 17px; height: 17px; margin-top: 3px; color: var(--gold-400); }
+
+/* --- FAQ: pregunta izq / respuesta der ----------------------- */
+.faq { margin-top: clamp(40px, 4vw, 56px); }
+.faq details { border-top: 1px solid var(--gray-200); }
+.faq details:last-of-type { border-bottom: 1px solid var(--gray-200); }
+.faq summary { list-style: none; cursor: pointer; display: grid;
+               grid-template-columns: 1.1fr 1fr auto; gap: clamp(20px, 4vw, 60px);
+               align-items: center; padding: 24px 0;
+               font-size: 16.5px; font-weight: 500; color: var(--gray-900); }
+.faq summary::-webkit-details-marker { display: none; }
+@media (max-width: 820px) { .faq summary { grid-template-columns: 1fr auto; } }
+.faq summary i { justify-self: end; width: 20px; height: 20px; position: relative; }
+.faq summary i::before, .faq summary i::after {
+  content:""; position: absolute; inset: 50% 0 auto 0; height: 1.5px; background: var(--green-400);
+  transition: transform .4s var(--ease);
+}
+.faq summary i::after { transform: rotate(90deg); }
+.faq details[open] summary i::after { transform: rotate(0); }
+.faq__a { padding: 0 0 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 60px); }
+@media (max-width: 820px) { .faq__a { grid-template-columns: 1fr; } }
+.faq__a p { grid-column: 2; font-size: 14.5px; line-height: 1.7; color: var(--gray-500); }
+@media (max-width: 820px) { .faq__a p { grid-column: 1; } }
+
+/* --- CTA final: gold, alineado a la izquierda ---------------- */
+.end { background: var(--gold-400); color: var(--green-900); }
+.end__g { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: end; }
+@media (max-width: 900px) { .end__g { grid-template-columns: 1fr; gap: 30px; } }
+.end h2 { color: var(--green-900); max-width: 17ch; }
+.end p { margin-top: 20px; font-size: 15.5px; line-height: 1.65; color: rgba(13,34,24,.74); max-width: 50ch; }
+.end q { quotes: none; display: block; font-family: var(--font-display);
+         font-size: clamp(19px, 2.1vw, 26px); line-height: 1.35; max-width: 22ch;
+         padding-left: 20px; border-left: 2px solid rgba(13,34,24,.28); }
+.end__b { margin-top: 30px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.end__b small { font-size: 12.5px; color: rgba(13,34,24,.6); }
+.btn--ink { background: var(--green-900); color: #fff; }
+.btn--ink:hover { background: var(--green-800); }
+
+/* --- Footer -------------------------------------------------- */
+.ft { background: var(--green-900); color: rgba(255,255,255,.5); padding-block: clamp(56px, 6vw, 80px) 30px; }
+.ft__g { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 44px; }
+@media (max-width: 820px) { .ft__g { grid-template-columns: 1fr; gap: 32px; } }
+.ft p { margin-top: 16px; font-size: 14px; line-height: 1.6; max-width: 32ch; }
+.ft h4 { color: rgba(255,255,255,.36); font-family: var(--mono); font-size: 10.5px;
+         font-weight: 400; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 15px; }
+.ft li { padding: 6px 0; font-size: 14px; }
+.ft li a { transition: color .3s var(--ease); }
+.ft li a:hover { color: var(--gold-400); }
+.ft__b { margin-top: clamp(42px, 5vw, 58px); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1);
+         display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+         font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; }
+
+/* --- Cascada de entrada (delay escalonado) -------------------- */
+.rv { opacity: 0; transform: translateY(16px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+      transition-delay: calc(var(--i, 0) * 70ms); }
+.rv.in { opacity: 1; transform: none; }
+
+
+/* --- Anotación de trabajo + promesa de proceso --------------- */
+.wip {
+  display: flex; gap: 14px; align-items: flex-start; margin-top: 34px;
+  padding: 16px 18px; border: 1px dashed var(--gold-300);
+  border-radius: 10px; background: var(--gold-50);
+}
+.wip span {
+  flex: none; font-family: var(--mono); font-size: 10px; letter-spacing: .13em;
+  text-transform: uppercase; color: var(--gold-700); border: 1px solid var(--gold-300);
+  border-radius: 999px; padding: 4px 9px; margin-top: 1px;
+}
+.wip p { font-size: 13.5px; line-height: 1.6; color: var(--gold-700); }
+.proc {
+  margin-top: 30px; padding-left: 20px; border-left: 2px solid var(--green-400);
+  font-size: 15px; line-height: 1.65; color: var(--gray-600); max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  .mq__t, .tick i, .doc i, .vow svg { animation: none !important; }
+  .tile:hover, .stp:hover, .btn:active { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="#" class="logo" style="color:#fff" aria-label="WeCare">
+      we<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>care
+    </a>
+    <nav class="nav__links">
+      <a href="#planes">Planes</a><a href="#proceso">Proceso</a><a href="#faq">Preguntas</a>
+    </nav>
+    <a href="#contacto" class="btn btn--gold" style="padding:11px 19px;font-size:13.5px" data-mag>Hablemos de tu sitio</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="diag">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <span class="kicker--onDark kicker">Mantenimiento WordPress · Ecuador</span>
+        <h1 class="t-hero">Tu sitio web protegido, actualizado y <b>vigilado</b>.</h1>
+        <p class="hero__sub">Hackeado, caído o desactualizado: los tres problemas que más le cuestan a un negocio online. WeCare los previene por ti, cada día.</p>
+
+        <div class="hero__cta">
+          <a href="#contacto" class="btn btn--gold" data-mag>Hablemos de tu sitio</a>
+          <p>Revisamos tu WordPress a mano y te decimos qué encontramos. Sin costo y sin compromiso.</p>
+        </div>
+
+        <div class="mx">
+          <div><b class="num">24/7</b><span>Vigilancia automática<br>respuesta en horario hábil</span></div>
+          <div><b class="num">4 min</b><span>Intervalo de<br>monitoreo</span></div>
+          <div><b class="num">Día 5</b><span>Reporte en tu<br>bandeja, cada mes</span></div>
+        </div>
+      </div>
+
+      <!-- Panel: ejemplo estático de un diagnóstico ya entregado -->
+      <div class="panel" id="panel">
+        <div class="panel__head">
+          <span class="panel__t">Ejemplo de diagnóstico</span>
+          <span class="sample">muestra</span>
+        </div>
+
+        <div class="panel__sub">Esto es lo que recibes por correo tras la revisión.</div>
+
+        <div class="chk"><span class="dot dot--ok"></span><b>Certificado SSL</b><em>74 d</em></div>
+        <div class="chk"><span class="dot dot--bad"></span><b>Actualizaciones</b><em>11 · 1 crítica</em></div>
+        <div class="chk"><span class="dot dot--warn"></span><b>Velocidad</b><em>2.37 s</em></div>
+        <div class="chk"><span class="dot dot--bad"></span><b>Backups</b><em>ninguno</em></div>
+        <div class="chk"><span class="dot dot--ok"></span><b>Disponibilidad</b><em>sin incidencias</em></div>
+        <div class="chk"><span class="dot dot--warn"></span><b>Núcleo WordPress</b><em>6.4.2</em></div>
+        <div class="panel__score"><b class="num">58</b><span>Riesgo medio-alto · 7 puntos revisados</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" aria-hidden="true">
+  <div class="mq__t">
+    <div class="mq__g"><span>WordPress</span><i></i><span>AWS</span><i></i><span>Cloudflare</span><i></i><span>Brevo</span><i></i><span>Google Analytics</span><i></i><span>UptimeRobot</span><i></i></div>
+    <div class="mq__g"><span>WordPress</span><i></i><span>AWS</span><i></i><span>Cloudflare</span><i></i><span>Brevo</span><i></i><span>Google Analytics</span><i></i><span>UptimeRobot</span><i></i></div>
+  </div>
+</div>
+
+<!-- PARA QUIÉN -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker">01 — Encaje</span>
+        <h2 class="t-sec">WeCare es para ti si tu web importa de verdad</h2>
+      </div>
+      <p class="copy">No todos los negocios necesitan lo mismo. Esto es para los que no pueden permitirse que su sitio falle.</p>
+    </div>
+
+    <div class="fit">
+      <div class="fit__yes rv" style="--i:1">
+        <div class="fit__h">Es para ti si</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tu sitio WordPress genera leads, ventas o credibilidad para un negocio activo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No tienes equipo técnico interno que se encargue del mantenimiento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ya tuviste —o te da miedo tener— un hackeo, una caída o un sitio lento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Quieres saber que alguien mira tu sitio incluso cuando tú no puedes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prefieres un precio fijo mensual antes que una factura de emergencia</li>
+        </ul>
+        <p class="fit__note">Si tu sitio es un activo que no puede fallar, estás en el lugar correcto.</p>
+      </div>
+      <div class="fit__no rv" style="--i:2">
+        <div class="fit__h">Probablemente no</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tu sitio es un proyecto personal sin impacto en tu negocio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tienes un equipo técnico interno que ya hace este trabajo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tu negocio no depende de que el sitio esté en línea</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="sec dark">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker kicker--onDark">02 — El costo real</span>
+        <h2 class="t-sec">Tu sitio parece estar bien. Hasta que deja de estarlo.</h2>
+      </div>
+      <p class="copy">La mayoría lo descubre tarde: el sitio caído, el hackeo consumado, o el cliente que no pudo completar su compra.</p>
+    </div>
+
+    <div class="pains">
+      <div class="pain rv" style="--i:1">
+        <div class="pain__n">01</div>
+        <b>Meses sin actualizarse</b>
+        <p>Cada día que tu WordPress pasa sin actualizar es una puerta abierta. Las vulnerabilidades conocidas se publican; los bots las buscan en automático.</p>
+      </div>
+      <div class="pain rv" style="--i:2">
+        <div class="pain__n">02</div>
+        <b>Sin tiempo ni equipo técnico</b>
+        <p>No tienes con quién hacer el mantenimiento, y delegárselo a alguien de confianza tampoco es fácil.</p>
+      </div>
+      <div class="pain rv" style="--i:3">
+        <div class="pain__n">03</div>
+        <b>Se cae a las 2 AM y nadie avisa</b>
+        <p>Te enteras cuando un cliente te escribe molesto al día siguiente — o cuando revisas las ventas del mes.</p>
+      </div>
+    </div>
+
+    <div class="cost rv" style="--i:4">
+      <p class="copy">Y cuando el problema explota, el costo es mucho mayor: reparación de emergencia, datos perdidos sin backup, días fuera de línea, clientes que no vuelven.</p>
+      <p>El mantenimiento preventivo no es un gasto. Es lo que te evita esos costos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN — BENTO -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker">03 — Qué hacemos</span>
+        <h2 class="t-sec">Nos encargamos de lo técnico. Tú recibes el reporte.</h2>
+      </div>
+      <p class="copy">Seis frentes cubiertos todos los meses, sin que tengas que pedirlo ni entenderlo.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile rv" style="--i:1" data-spot>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3 class="t-tile">Monitoreo continuo, cada 4 minutos</h3>
+        <p>Si algo falla, lo sabemos antes que tú. Revisamos disponibilidad, respuesta del servidor y certificados sin parar.</p>
+        <div class="tick" aria-hidden="true">
+          <i style="animation-delay:0s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.24s"></i>
+          <i style="animation-delay:.36s"></i><i style="animation-delay:.48s"></i><i style="animation-delay:.6s"></i>
+          <i style="animation-delay:.72s"></i><i style="animation-delay:.84s"></i><i style="animation-delay:.96s"></i>
+          <i style="animation-delay:1.08s"></i><i style="animation-delay:1.2s"></i><i style="animation-delay:1.32s"></i>
+        </div>
+      </article>
+
+      <article class="tile rv" style="--i:2" data-spot>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <h3 class="t-tile">Backups diarios en AWS</h3>
+        <p>Tu sitio guardado cada día, fuera de tu hosting. Si algo sale mal, lo restauramos sin perder nada.</p>
+      </article>
+
+      <article class="tile rv" style="--i:3" data-spot>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h3 class="t-tile">Seguridad preventiva</h3>
+        <p>Plugins, temas y núcleo actualizados antes de que una vulnerabilidad conocida sea un riesgo real.</p>
+      </article>
+
+      <article class="tile rv" style="--i:4" data-spot>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <h3 class="t-tile">Velocidad optimizada</h3>
+        <p>Un sitio rápido vende más y posiciona mejor. Lo mantenemos así sin que tengas que pedirlo.</p>
+      </article>
+
+      <article class="tile rv" style="--i:5" data-spot>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3 class="t-tile">Precio fijo</h3>
+        <p>Sabes exactamente cuánto pagas cada mes. Sin facturas sorpresa cuando algo falla.</p>
+      </article>
+
+      <article class="tile rv" style="--i:6" data-spot>
+        <span class="badge5">DÍA 5</span>
+        <svg class="tile__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <h3 class="t-tile">Reporte mensual, sin tecnicismos</h3>
+        <p>Un informe claro de todo lo que hicimos: qué se actualizó, qué se bloqueó y cómo respondió tu sitio.</p>
+        <div class="doc" aria-hidden="true"><i></i><i></i><i></i></div>
+      </article>
+    </div>
+
+    <div class="vow rv" style="--i:7">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>
+      <q>Si tu sitio se cae, te avisamos antes de que tú lo notes.</q>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="sec" id="proceso" style="background:var(--green-50)">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker">04 — Proceso</span>
+        <h2 class="t-sec">Cómo trabajamos, de principio a fin</h2>
+      </div>
+      <p class="copy">El diagnóstico lo hacemos nosotros, a mano. No hay formulario que te devuelva un número automático.</p>
+    </div>
+
+    <div class="steps">
+      <div class="stp rv" style="--i:1">
+        <div class="stp__n">PASO 01</div>
+        <b>Hablamos</b>
+        <p>Nos escribes y nos cuentas qué WordPress tienes y qué te preocupa. No es una llamada de venta.</p>
+      </div>
+      <div class="stp rv" style="--i:2">
+        <div class="stp__n">PASO 02</div>
+        <b>Revisamos tu sitio</b>
+        <p>El diagnóstico lo hacemos a mano: seguridad, actualizaciones pendientes, velocidad, backups y certificados. Te enviamos qué encontramos y qué significa.</p>
+      </div>
+      <div class="stp rv" style="--i:3">
+        <div class="stp__n">PASO 03</div>
+        <b>Puesta a punto</b>
+        <p>Dejamos el sitio en estado mantenible. Antes de tocar nada hacemos copia completa y probamos en un entorno aparte; si algo no es compatible, te lo decimos antes de aplicarlo.</p>
+      </div>
+      <div class="stp rv" style="--i:4">
+        <div class="stp__n">PASO 04</div>
+        <b>Vigilancia y reporte</b>
+        <p>A partir de ahí el sistema revisa tu sitio a toda hora. El día 5 de cada mes recibes el reporte de todo lo que pasó.</p>
+      </div>
+    </div>
+
+    <div class="steps__foot rv" style="--i:4">
+      <a href="#contacto" class="btn btn--dark" data-mag>Hablemos de tu sitio</a>
+      <p>Desde que nos envías los accesos: setup completo en 1 a 3 días hábiles. Bienvenida en máximo 2 horas tras confirmar el pago.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANES -->
+<section class="sec" id="planes">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker">05 — Planes</span>
+        <h2 class="t-sec">Un plan para cada negocio</h2>
+      </div>
+      <p class="copy">Sin permanencia en el plan mensual. Sin letra chica.</p>
+    </div>
+
+    <div class="wip rv" style="--i:0" role="note">
+      <span>Pendiente</span>
+      <p>Sección congelada. El empaquetado decidido el 2-ago son <b>dos productos</b> &mdash; una puesta a punto única y un mensual fijo &mdash;, no tres planes recurrentes. Se rehace cuando estén cerrados los dos escalones de la puesta a punto.</p>
+    </div>
+
+    <div class="plans">
+      <div class="pl rv" style="--i:1">
+        <div class="pl__tag">Básico</div>
+        <div class="pl__p"><b>$39</b><span>/mes</span></div>
+        <a href="#contacto" class="btn btn--line" style="width:100%">Empezar</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monitoreo continuo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 48 h</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+
+      <div class="pl pl--hero rv" style="--i:2">
+        <span class="pl__pin">Más elegido</span>
+        <div class="pl__tag">Pro</div>
+        <div class="pl__p"><b>$69</b><span>/mes</span></div>
+        <a href="#contacto" class="btn btn--gold" style="width:100%" data-mag>Empezar</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monitoreo continuo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 24 h</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+
+      <div class="pl rv" style="--i:3">
+        <div class="pl__tag">Premium</div>
+        <div class="pl__p"><b>$119</b><span>/mes</span></div>
+        <a href="#contacto" class="btn btn--line" style="width:100%">Empezar</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monitoreo continuo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 12 h</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="yr rv" style="--i:4">
+      <div>
+        <b>¿Prefieres pagar anual?</b>
+        <p>Cuesta lo mismo que doce meses. Lo que entra sin cargo es la puesta a punto inicial.</p>
+      </div>
+      <span>Puesta a punto incluida</span>
+    </div>
+
+    <ul class="fine rv" style="--i:5">
+      <li>1 sitio por plan — sitios adicionales requieren un plan separado</li>
+      <li>No incluye edición de contenido</li>
+      <li>El servicio inicia cuando recibimos los accesos, no cuando se realiza el pago</li>
+      <li>Plan anual: si cancelas antes del año, el reembolso de los meses no usados descuenta el valor de la puesta a punto</li>
+      <li>La puesta a punto tiene dos escalones y el diagnóstico determina cuál te toca. Los precios existen antes de mirar tu sitio: no cotizamos caso por caso</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMPROMISOS -->
+<section class="sec dark" style="background:var(--green-800)">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker kicker--onDark">06 — Compromisos</span>
+        <h2 class="t-sec">Lo que puedes exigirnos</h2>
+      </div>
+      <p class="copy">Usamos las mismas herramientas que las empresas grandes usan para proteger sus sitios, sin importar el tamaño de tu negocio.</p>
+    </div>
+    <ul class="vows rv" style="--i:1">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Si tu sitio se cae, te avisamos antes de que tú lo notes.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios: si algo falla, tu sitio vuelve como si nada.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte el día 5 de cada mes, sin excusas.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Precio fijo. Sin sorpresas en tu factura.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sh rv" style="--i:0">
+      <div>
+        <span class="kicker">07 — Preguntas</span>
+        <h2 class="t-sec">Las dudas más comunes, sin rodeos</h2>
+      </div>
+    </div>
+
+    <div class="faq rv" style="--i:1">
+      <details open>
+        <summary><span>¿Qué incluye exactamente el mantenimiento?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>Todo lo técnico que tu sitio necesita para estar seguro y funcionando: vigilancia automática 24/7, backups diarios en AWS, actualizaciones de plugins, temas y núcleo, optimización de velocidad y un reporte mensual el día 5. No incluye edición ni creación de contenido.</p></div>
+      </details>
+      <details>
+        <summary><span>Mi hosting ya incluye seguridad, ¿necesito esto?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>La mayoría de hostings ofrecen medidas básicas, como un seguro de auto básico. WeCare es el mantenimiento activo que completa esa protección: actualizaciones preventivas, monitoreo constante y backups independientes del hosting. Son cosas distintas.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Puedo hacerlo yo solo?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>Sí, puedes: el mantenimiento de WordPress no es imposible de aprender. La pregunta real es si tienes tiempo para hacerlo cada semana, de forma consistente, sin saltarte ningún paso. Nuestros clientes nos contratan porque su tiempo rinde más en su negocio.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Es caro para lo que hace?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>Recuperar un sitio hackeado cuesta entre $300 y $1,500. Una emergencia en fin de semana, más. El mensual de WeCare es una fracción de eso, con precio fijo y sin sorpresas.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Qué pasa si no me gusta el servicio?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>En el plan mensual no hay permanencia: cancelas cuando quieras. En el anual el reembolso de los meses no usados descuenta el valor de la puesta a punto.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Cuándo empieza el servicio?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>El periodo comienza cuando nos envías los accesos, no cuando realizas el pago. El setup técnico toma entre 1 y 3 días hábiles, y recibes tu email de bienvenida en máximo 2 horas tras confirmar el pago.</p></div>
+      </details>
+      <details>
+        <summary><span>¿Cómo empieza el servicio?</span><span></span><i></i></summary>
+        <div class="faq__a"><p>Empieza con una conversación. Nos escribes, revisamos tu WordPress a mano —seguridad, actualizaciones, velocidad, backups y certificados— y te enviamos qué encontramos, sin costo y sin compromiso. Con eso sabes en qué estado está tu sitio y qué haría falta para dejarlo al día.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="sec end" id="contacto">
+  <div class="wrap end__g">
+    <div class="rv" style="--i:0">
+      <h2 class="t-sec">Tu sitio merece atención todos los días. No solo cuando algo falla.</h2>
+      <p>Mantenimiento preventivo, constante y sin tecnicismos, para que tu negocio siga en línea mientras tú haces lo que sabes hacer.</p>
+      <div class="end__b">
+        <a href="#contacto" class="btn btn--ink" data-mag>Hablemos de tu sitio</a>
+        <small>Sin costo · Te respondemos el mismo día hábil</small>
+      </div>
+    </div>
+    <q class="rv" style="--i:1">Si tu sitio se cae, te avisamos antes de que tú lo notes.</q>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__g">
+      <div>
+        <a href="#" class="logo" style="color:#fff" aria-label="WeCare">
+          we<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>care
+        </a>
+        <p>Mantenimiento WordPress para negocios en Ecuador. Operación 100% remota.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul><li><a href="#planes">Planes</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Diagnóstico</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li><a href="#">WhatsApp — pendiente</a></li><li><a href="#">correo — pendiente</a></li><li>Ecuador</li></ul>
+      </div>
+    </div>
+    <div class="ft__b">
+      <span>WeCare © 2026</span>
+      <span><a href="#">Privacidad</a> · <a href="#">Términos</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav sticky — sentinel con IntersectionObserver (sin listener de scroll)
+const nav = document.getElementById('nav');
+const sentinel = document.createElement('div');
+sentinel.style.cssText = 'position:absolute;top:0;height:32px;width:1px;pointer-events:none';
+document.body.prepend(sentinel);
+new IntersectionObserver(([e]) => nav.classList.toggle('stuck', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
+
+// Cascada de entrada
+const rvIO = new IntersectionObserver((es) => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } });
+}, { threshold: .1, rootMargin: '0px 0px -50px' });
+document.querySelectorAll('.rv').forEach(el => rvIO.observe(el));
+
+// Spotlight en tiles (transform-free, sólo custom props)
+document.querySelectorAll('[data-spot]').forEach(t => {
+  t.addEventListener('pointermove', ev => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+    t.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+  });
+});
+
+// Botones magnéticos — transform directo, sin estado de React ni re-render
+const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!mq.matches && window.matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('[data-mag]').forEach(b => {
+    b.addEventListener('pointermove', ev => {
+      const r = b.getBoundingClientRect();
+      const x = (ev.clientX - r.left - r.width / 2) * .22;
+      const y = (ev.clientY - r.top - r.height / 2) * .32;
+      b.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+
+// (El diagnóstico es manual: el panel del hero es un ejemplo estático.)
+</script>
+</body>
+</html>

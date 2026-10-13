@@ -1,5 +1,11 @@
 # Hero v5 — Plan de diseño
-**Estado:** Pendiente de implementar  
+**Estado:** ✅ Implementado en `design/design_v5.html` (2026-07-31)  
+
+> **Nota de implementación:** se ejecutó con la paleta del Manual de Identidad v1.0
+> (verde bosque + dorado, DM Serif Display), no con los tokens `--p-500`/`--s-200`
+> que menciona este plan — esos pertenecen a la paleta anterior, ya superseded.
+> Ver `design/tokens.json`.
+
 **Contexto:** El hero v4 quedó genérico y "busy". Heading full-width con mesura, datos mejor distribuidos, mockup debajo del fold.
 
 ---

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeCare — Mantenimiento WordPress para negocios en Ecuador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ============================================================
+   WeCare — Home v5
+   Tokens: tokens.css (Manual de Identidad Corporativa v1.0)
+   Hero: sigue docs/hero-v5-plan.md
+   Copy: content/content_v1.md
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--off-white);
+  color: var(--gray-600);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; color: var(--gray-900); }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* --- Layout ------------------------------------------------ */
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section--tight { padding-block: clamp(48px, 6vw, 72px); }
+
+/* --- Type -------------------------------------------------- */
+.eyebrow {
+  font-size: 13px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--gold-400);
+}
+.eyebrow--dark { color: var(--gold-600); }
+.h-display {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 72px); line-height: 1.06;
+  letter-spacing: -.02em;
+}
+.h-section {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 46px); line-height: 1.14;
+  letter-spacing: -.015em;
+}
+.h-card { font-family: var(--font-body); font-weight: 700; font-size: 18px; line-height: 1.35; }
+.lead { font-size: clamp(16px, 1.35vw, 18px); line-height: 1.6; }
+.muted { color: var(--gray-400); }
+.micro { font-size: 13px; color: var(--gray-400); }
+
+/* --- Logo -------------------------------------------------- */
+.logo { display: inline-flex; align-items: center; gap: 2px; font-weight: 700;
+        font-size: 22px; letter-spacing: -.02em; line-height: 1; }
+.logo__star { width: .58em; height: .58em; margin-bottom: .5em; flex: none; }
+.logo__star path { fill: var(--gold-400); }
+.logo--light { color: var(--white); }
+.logo--dark  { color: var(--green-800); }
+
+/* --- Buttons ----------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 700; font-size: 15px;
+  letter-spacing: .01em; padding: 15px 26px; border-radius: 6px;
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--gold { background: var(--gold-400); color: var(--green-900); }
+.btn--gold:hover { background: var(--gold-300); }
+.btn--green { background: var(--green-800); color: var(--white); }
+.btn--green:hover { background: var(--green-700); }
+.btn--ghost-light { border-color: rgba(255,255,255,.28); color: var(--white); }
+.btn--ghost-light:hover { border-color: var(--gold-400); color: var(--gold-400); }
+.btn--lg { padding: 18px 34px; font-size: 16px; }
+.btn--block { width: 100%; }
+
+/* --- Navbar ------------------------------------------------ */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  padding-block: 18px; transition: background-color .3s ease, padding .3s ease, box-shadow .3s ease;
+}
+.nav.is-stuck {
+  background: var(--green-900); padding-block: 12px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.07);
+}
+.nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.nav__links { display: flex; gap: 30px; font-size: 14.5px; color: rgba(255,255,255,.72); }
+.nav__links a { transition: color .18s ease; }
+.nav__links a:hover { color: var(--gold-400); }
+.nav__cta { font-size: 14px; padding: 11px 20px; }
+@media (max-width: 860px) { .nav__links { display: none; } }
+
+/* --- Hero -------------------------------------------------- */
+.hero {
+  position: relative; background: var(--green-900); color: var(--white);
+  padding-top: clamp(130px, 15vw, 180px); overflow: hidden;
+}
+.hero::after { /* halo dorado muy sutil */
+  content: ""; position: absolute; top: -22%; right: -8%;
+  width: 620px; height: 620px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,151,42,.16), transparent 68%);
+  pointer-events: none;
+}
+.hero__inner { position: relative; z-index: 2; }
+.hero h1 { color: var(--white); max-width: 26ch; }
+.hero h1 em { font-style: normal; color: var(--gold-400); }
+.hero__rule { height: 1px; background: rgba(255,255,255,.14); margin-block: clamp(36px, 4.5vw, 52px); }
+
+.hero__mid { display: grid; grid-template-columns: 40fr 60fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .hero__mid { grid-template-columns: 1fr; gap: 40px; } }
+
+.metrics { display: flex; gap: clamp(24px, 3.5vw, 44px); }
+.metric__num {
+  font-family: var(--font-display); font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1; color: var(--white); letter-spacing: -.02em;
+}
+.metric__label { margin-top: 8px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.55); }
+
+.hero__pitch p { color: rgba(255,255,255,.76); max-width: 52ch; }
+.hero__actions { margin-top: 26px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.hero__micro { font-size: 13px; color: rgba(255,255,255,.45); }
+
+/* Mockup del reporte — se corta al final del viewport */
+.mock { margin-top: clamp(48px, 6vw, 76px); }
+.mock__frame {
+  background: var(--white); border-radius: 12px 12px 0 0;
+  box-shadow: 0 -1px 0 rgba(255,255,255,.12), 0 40px 80px -20px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.mock__bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px 18px; background: var(--gray-100); border-bottom: 1px solid var(--gray-200);
+}
+.mock__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gray-200); }
+.mock__url {
+  margin-left: 10px; font-size: 12px; color: var(--gray-400);
+  background: var(--white); border-radius: 4px; padding: 4px 12px;
+}
+.mock__body { padding: clamp(22px, 3vw, 34px); }
+.mock__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+              padding-bottom: 20px; border-bottom: 1px solid var(--gray-100); flex-wrap: wrap; }
+.mock__title { font-family: var(--font-display); font-size: 25px; color: var(--gray-900); }
+.mock__score { text-align: right; }
+.mock__score b { font-family: var(--font-display); font-size: 40px; line-height: 1; color: var(--gold-500); }
+.mock__rows { margin-top: 6px; }
+.mock__row {
+  display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 14px;
+  padding: 15px 0; border-bottom: 1px solid var(--gray-100); font-size: 14.5px;
+}
+.mock__row:last-child { border-bottom: 0; }
+.mock__row b { color: var(--gray-900); font-weight: 500; }
+.mock__val { font-size: 13.5px; color: var(--gray-400); }
+.pip { width: 9px; height: 9px; border-radius: 50%; margin-inline: auto; }
+.pip--ok { background: var(--green-400); }
+.pip--warn { background: var(--gold-400); }
+.pip--bad { background: var(--color-error); }
+@media (max-width: 620px) { .mock__row { grid-template-columns: 22px 1fr; } .mock__val { grid-column: 2; } }
+
+/* --- Trust bar --------------------------------------------- */
+.trust { background: var(--white); border-bottom: 1px solid var(--gray-100); }
+.trust__inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.trust p { font-size: 13.5px; color: var(--gray-400); max-width: 30ch; }
+.trust__logos { display: flex; align-items: center; gap: clamp(24px, 4vw, 48px); flex-wrap: wrap; }
+.trust__logos span { font-weight: 700; font-size: 15px; color: var(--gray-300); letter-spacing: -.01em; }
+
+/* --- Section header ---------------------------------------- */
+.s-head { max-width: 760px; }
+.s-head--center { margin-inline: auto; text-align: center; }
+.s-head .eyebrow { display: block; margin-bottom: 16px; }
+.s-head p { margin-top: 18px; }
+
+/* --- Para quién -------------------------------------------- */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 32px); margin-top: 56px; }
+@media (max-width: 820px) { .fit { grid-template-columns: 1fr; } }
+.fit__col { background: var(--white); border: 1px solid var(--gray-100); border-radius: 10px; padding: clamp(26px, 3vw, 38px); }
+.fit__col--yes { border-color: var(--green-100); background: var(--green-50); }
+.fit__col h3 { font-size: 16px; font-weight: 700; margin-bottom: 22px; }
+.fit__col li { display: flex; gap: 13px; padding: 11px 0; font-size: 15px; line-height: 1.5; }
+.fit__col li svg { flex: none; width: 18px; height: 18px; margin-top: 3px; }
+.fit__col--yes svg { color: var(--green-400); }
+.fit__col--no svg { color: var(--gray-300); }
+.fit__close {
+  margin-top: 44px; text-align: center; font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 27px); line-height: 1.4; color: var(--green-800);
+}
+
+/* --- Problema (oscuro) ------------------------------------- */
+.problem { background: var(--green-900); color: rgba(255,255,255,.7); }
+.problem h2, .problem .fit__close { color: var(--white); }
+.problem .lead { color: rgba(255,255,255,.66); }
+.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 34px); margin-top: 56px; }
+@media (max-width: 880px) { .pains { grid-template-columns: 1fr; } }
+.pain { border-top: 2px solid var(--gold-400); padding-top: 22px; }
+.pain b { display: block; color: var(--white); font-size: 16.5px; line-height: 1.4; margin-bottom: 10px; }
+.pain p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,.6); }
+.cost {
+  margin-top: clamp(48px, 6vw, 72px); padding: clamp(28px, 4vw, 44px);
+  background: rgba(255,255,255,.04); border-left: 3px solid var(--gold-400); border-radius: 0 8px 8px 0;
+}
+.cost p { color: rgba(255,255,255,.72); max-width: 62ch; }
+.cost p + p { margin-top: 16px; color: var(--white); font-weight: 500; }
+.bridge {
+  margin-top: clamp(44px, 5vw, 64px); text-align: center;
+  font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px); color: var(--white);
+}
+
+/* --- Solución ---------------------------------------------- */
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.2vw, 26px); margin-top: 56px; }
+@media (max-width: 950px) { .benefits { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .benefits { grid-template-columns: 1fr; } }
+.benefit {
+  background: var(--white); border: 1px solid var(--gray-100); border-radius: 10px;
+  padding: clamp(24px, 2.6vw, 32px); transition: border-color .2s ease, transform .2s ease;
+}
+.benefit:hover { border-color: var(--green-200); transform: translateY(-2px); }
+.benefit svg { width: 30px; height: 30px; color: var(--green-400); margin-bottom: 20px; }
+.benefit h3 { margin-bottom: 10px; }
+.benefit p { font-size: 14.5px; line-height: 1.6; }
+
+.promise {
+  margin-top: clamp(56px, 6vw, 84px); background: var(--green-800); border-radius: 12px;
+  padding: clamp(40px, 6vw, 68px) clamp(28px, 5vw, 56px); text-align: center;
+}
+.promise svg { width: 30px; height: 30px; margin-bottom: 22px; }
+.promise svg path { fill: var(--gold-400); }
+.promise q {
+  display: block; quotes: none; font-family: var(--font-display); color: var(--white);
+  font-size: clamp(23px, 2.9vw, 36px); line-height: 1.3; max-width: 20ch; margin-inline: auto;
+}
+
+/* --- Cómo funciona ----------------------------------------- */
+.how { background: var(--green-50); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 34px); margin-top: 60px; }
+@media (max-width: 1040px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .steps { grid-template-columns: 1fr; } }
+.step { position: relative; }
+.step:not(:last-child)::after {
+  content: ""; position: absolute; top: 22px; left: calc(100% + 12px); right: -12px;
+  border-top: 1px dashed var(--green-200);
+}
+@media (max-width: 1040px) { .step::after { display: none; } }
+.step__n {
+  font-family: var(--font-display); font-size: 46px; line-height: 1;
+  color: var(--green-400); opacity: .38;
+}
+.step h3 { margin: 14px 0 10px; font-size: 19px; font-weight: 700; }
+.step p { font-size: 14.5px; line-height: 1.6; }
+.how__foot { margin-top: clamp(48px, 5vw, 64px); text-align: center; }
+.how__foot .micro { max-width: 56ch; margin: 0 auto 26px; }
+
+/* --- Precios ------------------------------------------------ */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.2vw, 24px); margin-top: 60px; align-items: start; }
+@media (max-width: 950px) { .plans { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; } }
+.plan {
+  background: var(--white); border: 1px solid var(--gray-100);
+  border-radius: 12px; padding: clamp(26px, 3vw, 36px);
+}
+.plan--pro { background: var(--green-800); border-color: var(--green-800); position: relative; }
+.plan__badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--gold-400); color: var(--green-900); font-size: 11.5px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; padding: 5px 15px; border-radius: 999px; white-space: nowrap;
+}
+.plan__name { font-size: 15px; font-weight: 700; color: var(--gray-900); letter-spacing: .01em; }
+.plan--pro .plan__name { color: var(--gold-400); }
+.plan__price { margin: 16px 0 26px; display: flex; align-items: baseline; gap: 6px; }
+.plan__price b { font-family: var(--font-display); font-size: 46px; line-height: 1; color: var(--gray-900); }
+.plan--pro .plan__price b { color: var(--white); }
+.plan__price span { font-size: 14px; color: var(--gray-400); }
+.plan--pro .plan__price span { color: rgba(255,255,255,.5); }
+.plan__feats { margin: 28px 0 0; padding-top: 24px; border-top: 1px solid var(--gray-100); }
+.plan--pro .plan__feats { border-color: rgba(255,255,255,.14); }
+.plan__feats li { display: flex; gap: 11px; padding: 9px 0; font-size: 14px; line-height: 1.45; }
+.plan__feats li svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--green-400); }
+.plan--pro .plan__feats li { color: rgba(255,255,255,.78); }
+.plan--pro .plan__feats li svg { color: var(--gold-400); }
+.plan__feats li.is-off { color: var(--gray-300); }
+.plan--pro .plan__feats li.is-off { color: rgba(255,255,255,.3); }
+.plan__feats li.is-off svg { color: var(--gray-200); }
+
+.annual {
+  margin-top: 40px; background: var(--gold-50); border: 1px solid var(--gold-100);
+  border-radius: 10px; padding: clamp(22px, 3vw, 30px);
+  display: flex; justify-content: space-between; align-items: center; gap: 26px; flex-wrap: wrap;
+}
+.annual b { color: var(--gray-900); font-size: 16px; }
+.annual p { font-size: 14px; margin-top: 6px; }
+.annual__pill { font-weight: 700; font-size: 14px; color: var(--gold-700); white-space: nowrap; }
+.terms { margin-top: 34px; display: grid; gap: 9px; }
+.terms li { font-size: 13px; color: var(--gray-400); padding-left: 16px; position: relative; line-height: 1.5; }
+.terms li::before { content: "·"; position: absolute; left: 4px; color: var(--gray-300); }
+.plans__cta { margin-top: 46px; text-align: center; }
+
+/* --- Prueba social (oscuro) -------------------------------- */
+.proof { background: var(--green-800); color: rgba(255,255,255,.72); }
+.proof h2 { color: var(--white); }
+.proof .lead { color: rgba(255,255,255,.66); }
+.commit { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 2.4vw, 28px); margin-top: 52px; }
+@media (max-width: 780px) { .commit { grid-template-columns: 1fr; } }
+.commit li {
+  display: flex; gap: 14px; padding: 22px 24px; font-size: 15px; line-height: 1.5;
+  background: rgba(255,255,255,.045); border-radius: 8px; color: rgba(255,255,255,.82);
+}
+.commit li svg { flex: none; width: 19px; height: 19px; margin-top: 2px; color: var(--gold-400); }
+.proof__stack {
+  margin-top: clamp(48px, 5vw, 66px); padding-top: 40px; border-top: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center; gap: clamp(28px, 5vw, 56px); flex-wrap: wrap;
+}
+.proof__stack span { font-weight: 700; font-size: 16px; color: rgba(255,255,255,.42); }
+
+/* --- FAQ ---------------------------------------------------- */
+.faq { max-width: 760px; margin: 56px auto 0; }
+.faq details { border-bottom: 1px solid var(--gray-100); }
+.faq summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 24px 0; cursor: pointer; list-style: none;
+  font-weight: 500; font-size: 16.5px; color: var(--gray-900);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 11px; height: 11px;
+  border-right: 1.6px solid var(--green-400); border-bottom: 1.6px solid var(--green-400);
+  transform: rotate(45deg) translateY(-2px); transition: transform .22s ease;
+}
+.faq details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.faq p { padding: 0 40px 26px 0; font-size: 15px; line-height: 1.65; }
+.faq__more { margin-top: 38px; text-align: center; font-size: 15px; }
+.faq__more a { color: var(--green-400); font-weight: 500; border-bottom: 1px solid var(--green-200); }
+
+/* --- CTA final ---------------------------------------------- */
+.final { background: var(--gold-400); color: var(--green-900); text-align: center; }
+.final h2 { color: var(--green-900); max-width: 20ch; margin-inline: auto; }
+.final p { margin: 24px auto 0; max-width: 58ch; color: rgba(13,34,24,.78); }
+.final q {
+  display: block; quotes: none; margin: clamp(36px, 4vw, 52px) auto 0; max-width: 24ch;
+  font-family: var(--font-display); font-size: clamp(20px, 2.3vw, 28px); line-height: 1.35;
+}
+.final__actions { margin-top: clamp(32px, 4vw, 44px); }
+.final .micro { color: rgba(13,34,24,.62); margin-top: 18px; }
+.btn--onGold { background: var(--green-900); color: var(--white); }
+.btn--onGold:hover { background: var(--green-800); }
+
+/* --- Footer ------------------------------------------------- */
+.foot { background: var(--green-900); color: rgba(255,255,255,.55); padding-block: clamp(56px, 6vw, 76px) 34px; }
+.foot__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 44px; }
+@media (max-width: 780px) { .foot__top { grid-template-columns: 1fr; gap: 34px; } }
+.foot p { font-size: 14px; line-height: 1.6; margin-top: 18px; max-width: 34ch; }
+.foot h4 { color: rgba(255,255,255,.4); font-size: 12px; font-weight: 500;
+           letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.foot li { padding: 6px 0; font-size: 14.5px; }
+.foot li a:hover { color: var(--gold-400); }
+.foot__bar {
+  margin-top: clamp(44px, 5vw, 60px); padding-top: 26px; border-top: 1px solid rgba(255,255,255,.1);
+  display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px;
+}
+.foot__bar a:hover { color: var(--gold-400); }
+
+/* --- WhatsApp flotante -------------------------------------- */
+.wa {
+  position: fixed; right: 22px; bottom: 22px; z-index: 70;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--green-800); color: var(--white);
+  padding: 13px 20px; border-radius: 999px; font-size: 14.5px; font-weight: 500;
+  box-shadow: 0 12px 30px -8px rgba(13,34,24,.5); transition: background-color .2s ease;
+}
+.wa:hover { background: var(--green-700); }
+.wa svg { width: 19px; height: 19px; flex: none; }
+@media (max-width: 560px) { .wa span { display: none; } .wa { padding: 15px; } }
+
+/* --- Reveal ------------------------------------------------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* --- Anotación de trabajo + promesa de proceso --------------- */
+.wip {
+  display: flex; gap: 14px; align-items: flex-start; margin-top: 34px;
+  padding: 16px 18px; border: 1px dashed var(--gold-300);
+  border-radius: 10px; background: var(--gold-50);
+}
+.wip span {
+  flex: none; font-family: ui-monospace, 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: .13em; text-transform: uppercase;
+  color: var(--gold-700); border: 1px solid var(--gold-300);
+  border-radius: 999px; padding: 4px 9px; margin-top: 1px;
+}
+.wip p { font-size: 13.5px; line-height: 1.6; color: var(--gold-700); }
+.proc {
+  margin-top: 30px; padding-left: 20px; border-left: 2px solid var(--green-400);
+  font-size: 15px; line-height: 1.65; color: var(--gray-600); max-width: 62ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn:hover, .benefit:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="logo logo--light" aria-label="WeCare — inicio">
+      we<svg class="logo__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>care
+    </a>
+    <nav class="nav__links">
+      <a href="#planes">Planes</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#final" class="btn btn--gold nav__cta">Hablemos</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero__inner">
+    <span class="eyebrow">Mantenimiento WordPress para negocios en Ecuador</span>
+    <h1 class="h-display" style="margin-top:22px">Tu sitio web protegido, actualizado y <em>vigilado</em>.</h1>
+
+    <div class="hero__rule"></div>
+
+    <div class="hero__mid">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__num">24/7</div>
+          <div class="metric__label">Vigilancia automática<br>respuesta en horario hábil</div>
+        </div>
+        <div class="metric">
+          <div class="metric__num">&lt;5 min</div>
+          <div class="metric__label">Monitoreo<br>continuo</div>
+        </div>
+        <div class="metric">
+          <div class="metric__num">Día 5</div>
+          <div class="metric__label">Reporte<br>cada mes</div>
+        </div>
+      </div>
+
+      <div class="hero__pitch">
+        <p class="lead">Hackeado, caído o desactualizado: los tres problemas que más le cuestan a un negocio online. WeCare los previene por ti, cada día, sin que tengas que entender de tecnología.</p>
+        <div class="hero__actions">
+          <a href="#final" class="btn btn--gold btn--lg">Hablemos de tu sitio</a>
+          <span class="hero__micro">Sin costo · Te respondemos el mismo día hábil</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mock del reporte — se corta intencionalmente al final del viewport -->
+    <div class="mock">
+      <div class="mock__frame">
+        <div class="mock__bar">
+          <span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span>
+          <span class="mock__url">Diagnóstico — ejemplo</span>
+        </div>
+        <div class="mock__body">
+          <div class="mock__head">
+            <div>
+              <span class="eyebrow eyebrow--dark">Ejemplo de diagnóstico</span>
+              <div class="mock__title" style="margin-top:8px">tu-sitio.com</div>
+            </div>
+            <div class="mock__score">
+              <b>62</b>
+              <div class="micro" style="margin-top:4px">Riesgo medio · 7 puntos revisados</div>
+            </div>
+          </div>
+          <div class="mock__rows">
+            <div class="mock__row"><span class="pip pip--ok"></span><b>Certificado SSL</b><span class="mock__val">Válido · vence en 74 días</span></div>
+            <div class="mock__row"><span class="pip pip--bad"></span><b>Actualizaciones pendientes</b><span class="mock__val">12 plugins · 1 crítico</span></div>
+            <div class="mock__row"><span class="pip pip--warn"></span><b>Velocidad de carga</b><span class="mock__val">2.4 s · mejorable</span></div>
+            <div class="mock__row"><span class="pip pip--bad"></span><b>Backups</b><span class="mock__val">Sin configurar</span></div>
+            <div class="mock__row"><span class="pip pip--ok"></span><b>Uptime últimos 30 días</b><span class="mock__val">99.98%</span></div>
+            <div class="mock__row"><span class="pip pip--warn"></span><b>Versión de WordPress</b><span class="mock__val">6.4.2 · hay 2 versiones nuevas</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="trust section--tight" style="padding-block:26px">
+  <div class="wrap trust__inner">
+    <p>Tecnología que ya conoces, detrás de cada sitio que protegemos</p>
+    <div class="trust__logos">
+      <span>WordPress</span><span>AWS</span><span>Cloudflare</span><span>Brevo</span><span>Google Analytics</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow eyebrow--dark">Para quién es</span>
+      <h2 class="h-section">WeCare es para ti si tu web importa de verdad</h2>
+      <p class="lead">No todos los negocios necesitan lo mismo. Esto es para los que no pueden permitirse que su sitio falle.</p>
+    </div>
+
+    <div class="fit reveal">
+      <div class="fit__col fit__col--yes">
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tienes un negocio activo y tu sitio WordPress genera leads, ventas o credibilidad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>No tienes equipo técnico interno que se encargue del mantenimiento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ya tuviste (o te da miedo tener) un problema: hackeo, caída o lentitud</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Quieres saber que alguien está mirando tu sitio, incluso cuando tú no puedes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prefieres pagar un precio fijo mensual que recibir una factura de emergencia inesperada</li>
+        </ul>
+      </div>
+      <div class="fit__col fit__col--no">
+        <h3 class="muted">Probablemente no es para ti si…</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tu sitio es un proyecto personal sin impacto en tu negocio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tienes un equipo técnico interno que ya hace este trabajo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Tu negocio no depende de que el sitio esté en línea</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fit__close reveal">Si tu sitio es un activo que no puede fallar, estás en el lugar correcto.</p>
+  </div>
+</section>
+
+<!-- ============ EL PROBLEMA ============ -->
+<section class="section problem">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow">El problema</span>
+      <h2 class="h-section">Tu sitio parece estar bien. Hasta que deja de estarlo.</h2>
+      <p class="lead">La mayoría de dueños de negocios descubren que su sitio WordPress tenía un problema cuando ya es demasiado tarde: el sitio caído, el hackeo consumado, o el cliente que no pudo completar su compra.</p>
+    </div>
+
+    <div class="pains reveal">
+      <div class="pain">
+        <b>Meses sin actualizarse</b>
+        <p>Cada día que tu WordPress pasa sin actualizar es una puerta abierta para los hackers.</p>
+      </div>
+      <div class="pain">
+        <b>Sin tiempo ni equipo técnico</b>
+        <p>No tienes con quién hacer el mantenimiento — y delegárselo a alguien de confianza no es fácil.</p>
+      </div>
+      <div class="pain">
+        <b>Se cae a las 2 AM y nadie avisa</b>
+        <p>Te enteras cuando un cliente te escribe molesto al día siguiente.</p>
+      </div>
+    </div>
+
+    <div class="cost reveal">
+      <p>Y cuando el problema explota, el costo es mucho mayor: reparación de emergencia, datos perdidos sin backup, días fuera de línea, clientes que no vuelven.</p>
+      <p>El mantenimiento preventivo no es un gasto. Es lo que te evita esos costos.</p>
+    </div>
+
+    <p class="bridge reveal">Para eso existe WeCare.</p>
+  </div>
+</section>
+
+<!-- ============ LA SOLUCIÓN ============ -->
+<section class="section">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow eyebrow--dark">La solución</span>
+      <h2 class="h-section">Mantenimiento que trabaja mientras tú trabajas en tu negocio</h2>
+      <p class="lead">Nos encargamos de todo lo técnico. Tú solo recibes el reporte.</p>
+    </div>
+
+    <div class="benefits reveal">
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3 class="h-card">Vigilancia automática, cada 5 minutos</h3>
+        <p>El sistema revisa tu sitio a toda hora y detecta la caída apenas ocurre. Te respondemos en horario hábil: no vendemos una guardia nocturna que no tenemos.</p>
+      </article>
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+        <h3 class="h-card">Backups diarios en la nube</h3>
+        <p>Tu sitio guardado en AWS cada día. Si algo sale mal, lo restauramos sin perder nada.</p>
+      </article>
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <h3 class="h-card">Seguridad antes de que sea un problema</h3>
+        <p>Actualizamos plugins, temas y WordPress antes de que una vulnerabilidad sea un riesgo real.</p>
+      </article>
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <h3 class="h-card">Reporte mensual el día 5</h3>
+        <p>Un informe claro de todo lo que hicimos en tu sitio. Sin tecnicismos. Sin sorpresas.</p>
+      </article>
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <h3 class="h-card">Velocidad optimizada</h3>
+        <p>Un sitio rápido vende más y posiciona mejor en Google. Lo mantenemos así sin que tengas que pedirlo.</p>
+      </article>
+      <article class="benefit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3 class="h-card">Precio fijo, sin cobros de emergencia</h3>
+        <p>Sabes exactamente cuánto pagas cada mes. Sin facturas inesperadas cuando algo falla.</p>
+      </article>
+    </div>
+
+    <div class="promise reveal">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>
+      <q>Si tu sitio se cae, te avisamos antes de que tú lo notes.</q>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="section how" id="como">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow eyebrow--dark">Cómo funciona</span>
+      <h2 class="h-section">Cómo trabajamos, de principio a fin</h2>
+      <p class="lead">El diagnóstico lo hacemos nosotros, a mano. No hay formulario que te devuelva un número automático.</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step__n">01</div>
+        <h3>Hablamos</h3>
+        <p>Nos escribes y nos cuentas qué WordPress tienes y qué te preocupa. No es una llamada de venta.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">02</div>
+        <h3>Revisamos tu sitio</h3>
+        <p>El diagnóstico lo hacemos a mano: seguridad, actualizaciones pendientes, velocidad, backups y certificados. Te enviamos qué encontramos y qué significa.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">03</div>
+        <h3>Puesta a punto</h3>
+        <p>Dejamos el sitio en estado mantenible. Antes de tocar nada hacemos copia completa y probamos en un entorno aparte; si algo no es compatible, te lo decimos antes de aplicarlo.</p>
+      </div>
+      <div class="step">
+        <div class="step__n">04</div>
+        <h3>Vigilancia y reporte</h3>
+        <p>A partir de ahí el sistema revisa tu sitio a toda hora. El día 5 de cada mes recibes el reporte de todo lo que pasó.</p>
+      </div>
+    </div>
+
+    <div class="how__foot reveal">
+      <p class="micro">Desde que nos envías los accesos: setup completo en 1 a 3 días hábiles. Email de bienvenida en máximo 2 horas tras confirmar el pago.</p>
+      <a href="#final" class="btn btn--green btn--lg">Hablemos de tu sitio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANES ============ -->
+<section class="section" id="planes">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow eyebrow--dark">Planes y precios</span>
+      <h2 class="h-section">Un plan para cada negocio</h2>
+      <p class="lead">Sin permanencia en el plan mensual. Sin letra chica.</p>
+    </div>
+
+      <div class="wip reveal" role="note">
+        <span>Pendiente</span>
+        <p>Sección congelada. El empaquetado decidido el 2-ago son <b>dos productos</b> &mdash; una puesta a punto única y un mensual fijo &mdash;, no tres planes recurrentes. Se rehace cuando estén cerrados los dos escalones de la puesta a punto.</p>
+      </div>
+
+    <div class="plans reveal">
+      <!-- Básico -->
+      <div class="plan">
+        <div class="plan__name">Básico</div>
+        <div class="plan__price"><b>$39</b><span>/mes</span></div>
+        <a href="#final" class="btn btn--ghost-light btn--block" style="border-color:var(--gray-200);color:var(--green-800)">Empezar</a>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Vigilancia automática 24/7</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 48 h</li>
+          <li class="is-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+
+      <!-- Pro -->
+      <div class="plan plan--pro">
+        <span class="plan__badge">Más popular</span>
+        <div class="plan__name">Pro</div>
+        <div class="plan__price"><b>$69</b><span>/mes</span></div>
+        <a href="#final" class="btn btn--gold btn--block">Empezar</a>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Vigilancia automática 24/7</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 24 h</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+
+      <!-- Premium -->
+      <div class="plan">
+        <div class="plan__name">Premium</div>
+        <div class="plan__price"><b>$119</b><span>/mes</span></div>
+        <a href="#final" class="btn btn--ghost-light btn--block" style="border-color:var(--gray-200);color:var(--green-800)">Empezar</a>
+        <ul class="plan__feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Vigilancia automática 24/7</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios en AWS</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Actualizaciones de seguridad</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte mensual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Respuesta en 12 h</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Optimización de velocidad</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="annual reveal">
+      <div>
+        <b>¿Prefieres pagar anual?</b>
+        <p>Cuesta lo mismo que doce meses. Lo que entra sin cargo es la puesta a punto inicial.</p>
+      </div>
+      <span class="annual__pill">Puesta a punto incluida</span>
+    </div>
+
+    <ul class="terms reveal">
+      <li>1 sitio por plan — sitios adicionales requieren un plan separado</li>
+      <li>No incluye edición de contenido</li>
+      <li>El servicio inicia cuando recibimos los accesos, no cuando se realiza el pago</li>
+      <li>Plan anual: si cancelas antes del año, el reembolso de los meses no usados descuenta el valor de la puesta a punto</li>
+      <li>La puesta a punto tiene dos escalones y el diagnóstico determina cuál te toca. Los precios existen antes de mirar tu sitio: no cotizamos caso por caso</li>
+    </ul>
+
+    <div class="plans__cta reveal">
+      <a href="#final" class="btn btn--green btn--lg">Hablemos de tu sitio</a>
+      <p class="micro" style="margin-top:16px">Revisamos tu sitio primero. El plan sale de lo que encontremos, no al revés.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRUEBA SOCIAL ============ -->
+<section class="section proof">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow">Nuestros compromisos</span>
+      <h2 class="h-section">Lo que protege WeCare funciona de verdad</h2>
+      <p class="lead">Usamos las mismas herramientas que usan las empresas más grandes para proteger sus sitios — sin importar el tamaño de tu negocio.</p>
+    </div>
+
+    <ul class="commit reveal">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Si tu sitio se cae, te avisamos antes de que tú lo notes.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups diarios: si algo falla, tu sitio vuelve como si nada.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reporte el día 5 de cada mes, sin excusas.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Precio fijo. Sin sorpresas en tu factura.</li>
+    </ul>
+
+    <div class="proof__stack reveal">
+      <span>AWS</span><span>Cloudflare</span><span>WordPress</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="s-head s-head--center reveal">
+      <span class="eyebrow eyebrow--dark">FAQ</span>
+      <h2 class="h-section">Preguntas frecuentes</h2>
+      <p class="lead">Las dudas más comunes — respondidas sin rodeos.</p>
+    </div>
+
+    <div class="faq reveal">
+      <details open>
+        <summary>¿Qué incluye exactamente el mantenimiento?</summary>
+        <p>Cubre todo lo técnico que tu sitio necesita para estar seguro y funcionando: vigilancia automática 24/7, backups diarios en AWS, actualizaciones de plugins, temas y WordPress, optimización de velocidad y un reporte mensual el día 5. Lo que no incluye: edición o creación de contenido en tu sitio.</p>
+      </details>
+      <details>
+        <summary>¿Mi hosting ya incluye seguridad, necesito esto?</summary>
+        <p>La mayoría de los hostings ofrecen medidas básicas de seguridad — como un seguro de auto básico. WeCare es el mantenimiento activo que completa esa protección: actualizaciones preventivas, monitoreo constante y backups independientes en la nube. Son cosas distintas.</p>
+      </details>
+      <details>
+        <summary>¿Puedo hacerlo yo solo?</summary>
+        <p>Sí, puedes. El mantenimiento de WordPress no es imposible de aprender. La pregunta real es: ¿tienes tiempo para hacerlo cada semana, de forma consistente, sin saltarte ningún paso? Nuestros clientes nos contratan porque su tiempo vale más aplicado a su negocio que a actualizaciones técnicas.</p>
+      </details>
+      <details>
+        <summary>¿Es caro para lo que hace?</summary>
+        <p>Un hackeo de recuperación básica cuesta entre $300 y $1,500. Una emergencia de sitio caído en fin de semana, más. El mensual de WeCare es una fracción de eso, con precio fijo y sin sorpresas.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si no me gusta el servicio?</summary>
+        <p>En el plan mensual, no hay permanencia. Cancelas cuando quieras. En el plan anual, el reembolso de los meses no usados descuenta el valor de la puesta a punto.</p>
+      </details>
+      <details>
+        <summary>¿Cuándo empieza el servicio?</summary>
+        <p>El periodo del servicio comienza cuando nos envías los accesos a tu sitio, no cuando realizas el pago. El setup técnico toma entre 1 y 3 días hábiles, y recibes tu email de bienvenida en máximo 2 horas tras confirmar el pago.</p>
+      </details>
+      <details>
+        <summary>¿Cómo empieza el servicio?</summary>
+        <p>Empieza con una conversación. Nos escribes, revisamos tu WordPress a mano —seguridad, actualizaciones, velocidad, backups y certificados— y te enviamos qué encontramos, sin costo y sin compromiso. Con eso sabes en qué estado está tu sitio y qué haría falta para dejarlo al día.</p>
+      </details>
+    </div>
+
+    <p class="faq__more reveal">¿Tienes otra pregunta? <a href="#">Escríbenos por WhatsApp →</a></p>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="section final" id="final">
+  <div class="wrap">
+    <h2 class="h-section reveal">Tu sitio WordPress merece atención todos los días. No solo cuando algo falla.</h2>
+    <p class="lead reveal">WeCare hace exactamente eso: mantenimiento preventivo, constante y sin tecnicismos, para que tu negocio siga en línea mientras tú haces lo que sabes hacer. Escríbenos y revisamos tu sitio sin costo. De ahí sale qué necesita y qué costaría.</p>
+    <q class="reveal">Si tu sitio se cae, te avisamos antes de que tú lo notes.</q>
+    <div class="final__actions reveal">
+      <a href="#" class="btn btn--onGold btn--lg">Hablemos de tu sitio</a>
+      <p class="micro">Sin costo · Te respondemos el mismo día hábil</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div>
+        <a href="#" class="logo logo--light" aria-label="WeCare">
+          we<svg class="logo__star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 Q56 44 100 50 Q56 56 50 100 Q44 56 0 50 Q44 44 50 0 Z"/></svg>care
+        </a>
+        <p>Mantenimiento WordPress para negocios en Ecuador. Operación 100% remota.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#como">Cómo funciona</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#final">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">WhatsApp: [pendiente]</a></li>
+          <li><a href="#">[correo pendiente]</a></li>
+          <li>Ecuador</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bar">
+      <span>WeCare © 2026</span>
+      <span><a href="#">Política de privacidad</a> · <a href="#">Términos del servicio</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP ============ -->
+<a href="#" class="wa" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+  <span>¿Tienes dudas? Escríbenos</span>
+</a>
+
+<script>
+// Navbar sticky
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 24);
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
