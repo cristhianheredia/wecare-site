@@ -4,7 +4,7 @@
     {
       "name": "wecare-design",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "-p", "4321", "/Users/cristhianheredia/Documents/Claude code/websites/we-care"],
+      "runtimeArgs": ["serve", "-p", "4321", "/Users/cristhianheredia/Documents/Claude code/WeCare/productos/sitio"],
       "port": 4321
     }
   ]
